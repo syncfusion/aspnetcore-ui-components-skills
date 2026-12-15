@@ -134,11 +134,16 @@ Show additional information in an expandable detail row below each record using 
 
 ## Row Drag and Drop
 
-Enable users to reorder rows by dragging. Requires `allowRowDragAndDrop="true"` and `isPrimaryKey`:
+Enable users to reorder rows by dragging the row to a position above, below, or as a child of the target row. Requirements:
+
+- `allowRowDragAndDrop="true"` on the TreeGrid.
+- Selection enabled. For multiple row selection, `type` must be `Multiple`.
+- A column with `isPrimaryKey="true"`.
 
 ```cshtml
 <ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" childMapping="Children"
-              treeColumnIndex="1" allowRowDragAndDrop="true">
+              treeColumnIndex="1" allowRowDragAndDrop="true" allowSelection="true" height="275">
+    <e-treegrid-selectionsettings type="Multiple"></e-treegrid-selectionsettings>
     <e-treegrid-columns>
         <e-treegrid-column field="TaskId"   headerText="Task ID"   isPrimaryKey="true" width="90"></e-treegrid-column>
         <e-treegrid-column field="TaskName" headerText="Task Name" width="200"></e-treegrid-column>
@@ -147,16 +152,78 @@ Enable users to reorder rows by dragging. Requires `allowRowDragAndDrop="true"` 
 </ejs-treegrid>
 ```
 
-Handle the `rowDrop` event to capture and persist the new order:
+### Drag and Drop to Another TreeGrid
+
+Set `targetID` in `rowDropSettings` to the ID of the destination TreeGrid. It accepts a single ID as a string:
 
 ```cshtml
-<ejs-treegrid id="TreeGrid" ... rowDrop="onRowDrop">
+<ejs-treegrid id="TreeGrid" allowRowDragAndDrop="true" allowSelection="true" height="275"
+              dataSource="@ViewBag.datasource" childMapping="Children" treeColumnIndex="1">
+    <e-treegrid-selectionsettings type="Multiple"></e-treegrid-selectionsettings>
+    <e-treegrid-rowdropsettings targetID="DestGrid"></e-treegrid-rowdropsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" isPrimaryKey="true" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="180"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<ejs-treegrid id="DestGrid" allowRowDragAndDrop="true" allowSelection="true" height="275"
+              childMapping="Children" treeColumnIndex="1">
+    <e-treegrid-selectionsettings type="Multiple"></e-treegrid-selectionsettings>
+    <e-treegrid-rowdropsettings targetID="DestGrid"></e-treegrid-rowdropsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" isPrimaryKey="true" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="180"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
 ```
 
+### Drag and Drop Between Multiple TreeGrids
+
+Set `targetID` to an array of TreeGrid IDs. Each grid lists the grids it can exchange rows with:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" allowRowDragAndDrop="true" allowSelection="true" height="275"
+              dataSource="@ViewBag.datasource" childMapping="Children" treeColumnIndex="1">
+    <e-treegrid-selectionsettings type="Multiple"></e-treegrid-selectionsettings>
+    <e-treegrid-rowdropsettings targetID="@(new string[] { "DestTree" })"></e-treegrid-rowdropsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" isPrimaryKey="true" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="180"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<ejs-treegrid id="DestTree" allowRowDragAndDrop="true" allowSelection="true" height="275"
+              childMapping="Children" treeColumnIndex="1">
+    <e-treegrid-selectionsettings type="Multiple"></e-treegrid-selectionsettings>
+    <e-treegrid-rowdropsettings targetID="@(new string[] { "TreeGrid" })"></e-treegrid-rowdropsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" isPrimaryKey="true" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="180"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+```
+
+### Drag and Drop Events
+
+| Event | When it fires |
+|-------|---------------|
+| `rowDragStartHelper` | When the drag icon or row is clicked. Customize the drag element here. |
+| `rowDragStart` | When dragging of a row starts. |
+| `rowDrag` | While a row is being dragged. |
+| `rowDrop` | When the dragged element is dropped on the target. |
+
+### Prevent Dropping a Row as a Child
+
+Dropping onto the middle of a row makes the dragged row a child of that row. To block this, set `args.cancel = true` in `rowDrop`, then call `reorderRows` to place the row above the target:
+
 ```javascript
-function onRowDrop(args) {
-    console.log('Dropped at index:', args.dropIndex);
-    console.log('Dropped data:', args.data);
+function rowDrop(args) {
+    if (args.dropPosition == 'middleSegment') {
+        var treeGridObj = document.getElementById('TreeGrid').ej2_instances[0];
+        args.cancel = true;
+        treeGridObj.reorderRows([args.fromIndex], args.dropIndex, 'above');
+    }
 }
 ```
 
@@ -205,7 +272,30 @@ Span a cell across multiple rows using `rowSpan` in the `queryCellInfo` event:
 </script>
 ```
 
-> Row spanning is NOT compatible with row virtual scrolling.
+### Row Spanning via API
+
+Set `enableRowSpan="true"` on the TreeGrid. Vertically adjacent cells in the same column that hold the same value merge automatically. To exclude a column, set `EnableRowSpan="false"` on that column:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" dataSource="@ViewBag.DataSource" enableRowSpan="true"
+              childMapping="Children" treeColumnIndex="0">
+    <e-treegrid-columns>
+        <e-treegrid-column field="ActivityName" headerText="Phase Name" width="250"></e-treegrid-column>
+        <e-treegrid-column field="Status" headerText="Status" width="160"></e-treegrid-column>
+        <e-treegrid-column field="TotalBudget" headerText="Planned Budget" width="140" enableRowSpan="false"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+```
+
+Row spanning is not compatible with these features:
+
+- Virtualization
+- Infinite scrolling
+- Row drag and drop
+- Column virtualization
+- Detail template
+- Editing
+- Export
 
 ---
 

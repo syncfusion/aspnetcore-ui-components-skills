@@ -25,8 +25,27 @@
 ## Prerequisites
 
 - .NET 6.0 or later (supports up to .NET 10.0)
-- Visual Studio 2022 or Visual Studio Code
+- Visual Studio 2022, Visual Studio 2026, or Visual Studio Code
 - ASP.NET Core Web App (Razor Pages) or MVC project
+
+Minimum Visual Studio version for each .NET version:
+
+| .NET version | Minimum Visual Studio version |
+| --- | --- |
+| .NET 10.0 | Visual Studio 2026 18.0.0 or later |
+| .NET 9.0 | Visual Studio 2022 17.12.0 or later |
+| .NET 8.0 | Visual Studio 2022 17.8.0 or later |
+
+## Create a Razor Pages Project
+
+In Visual Studio, choose **ASP.NET Core Web App (Razor Pages)**, name the project (for example `RazorPagesGrid`), select the .NET version, and leave **Do not use top-level statements** unchecked.
+
+In Visual Studio Code, run these commands in the integrated terminal:
+
+```bash
+dotnet new webapp -o RazorPagesGrid
+code -r RazorPagesGrid
+```
 
 ## Install NuGet Package
 
@@ -39,6 +58,8 @@ dotnet add package Syncfusion.EJ2.AspNet.Core
 # Package Manager Console
 Install-Package Syncfusion.EJ2.AspNet.Core -Version {{ site.releaseversion }}
 ```
+
+The package depends on `Newtonsoft.Json` for JSON serialization and `Syncfusion.Licensing` for validating the Syncfusion license key. NuGet installs both automatically.
 
 ## Register Tag Helper
 
@@ -117,7 +138,7 @@ Use `<e-grid-columns>` and `<e-grid-column>` tag helpers. Key properties:
 - `width` — column width in pixels
 
 ```cshtml
-<ejs-grid id="Grid" dataSource="@order">
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource">
     <e-grid-columns>
         <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120"></e-grid-column>
         <e-grid-column field="CustomerID" headerText="Customer ID"  width="150"></e-grid-column> 
@@ -130,7 +151,8 @@ Use `<e-grid-columns>` and `<e-grid-column>` tag helpers. Key properties:
 Set `allowPaging="true"` and configure `<e-grid-pagesettings>`:
 
 ```cshtml
-<ejs-grid id="Grid" dataSource="@order" allwPaging="true">
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource" allowPaging="true">
+    <e-grid-pagesettings pageSize="10" pageCount="5"></e-grid-pagesettings>
     <e-grid-columns>
         <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120"></e-grid-column>
         <e-grid-column field="CustomerID" headerText="Customer ID"  width="150"></e-grid-column> 
@@ -143,7 +165,7 @@ Set `allowPaging="true"` and configure `<e-grid-pagesettings>`:
 Set `allowSorting="true"` and optionally configure `<e-grid-sortsettings>`:
 
 ```cshtml
-<ejs-grid id="Grid" dataSource="@order" allwPaging="true" allowSorting="true">
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource" allowPaging="true" allowSorting="true">
     <e-grid-columns>
         <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120"></e-grid-column>
         <e-grid-column field="CustomerID" headerText="Customer ID"  width="150"></e-grid-column> 
@@ -156,7 +178,7 @@ Set `allowSorting="true"` and optionally configure `<e-grid-sortsettings>`:
 Set `allowFiltering="true"` and optionally configure `<e-grid-filtersettings>`:
 
 ```cshtml
-<ejs-grid id="Grid" dataSource="@order" allwPaging="true" allowFiltering="true">
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource" allowPaging="true" allowFiltering="true">
     <e-grid-columns>
         <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120"></e-grid-column>
         <e-grid-column field="CustomerID" headerText="Customer ID"  width="150"></e-grid-column> 
@@ -169,7 +191,7 @@ Set `allowFiltering="true"` and optionally configure `<e-grid-filtersettings>`:
 Set `allowGrouping="true"` and optionally configure `<e-grid-groupsettings>`:
 
 ```cshtml
-<ejs-grid id="Grid" dataSource="@order" allwPaging="true" allowGrouping="true">
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource" allowPaging="true" allowGrouping="true">
     <e-grid-columns>
         <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120"></e-grid-column>
         <e-grid-column field="CustomerID" headerText="Customer ID"  width="150"></e-grid-column> 

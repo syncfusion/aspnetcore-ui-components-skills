@@ -95,11 +95,15 @@ Bind a C# schema model to the `schema` tag-helper attribute when the customer as
 @using Syncfusion.EJ2.FormBuilder
 
 <ejs-form-builder id="form-builder-control"
-                  schema="Model.FormSchema">
+                  schema="@Model.FormSchema">
 </ejs-form-builder>
 ```
 
 ```csharp
+using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Newtonsoft.Json;
+
 public class IndexModel : PageModel
 {
     public Schema FormSchema { get; set; }
@@ -109,26 +113,51 @@ public class IndexModel : PageModel
         FormSchema = new Schema
         {
             Version = "0.1.0",
-            Properties = new Dictionary<string, BaseProperty>
+            Properties = new Dictionary<string, object>
             {
-                ["emailAddress"] = new TextboxProperty
+                ["emailAddress"] = new
                 {
-                    Id = "t1", Name = "emailAddress", Type = "string",
-                    Label = "Email Address", TextboxType = "email",
-                    Required = true, Widget = "textbox"
+                    id = "textbox_email",
+                    name = "emailAddress",
+                    type = "string",
+                    label = "Email Address",
+                    textboxType = "email",
+                    required = true,
+                    widget = "textbox"
                 }
             },
-            Layout = new List<LayoutNode>
+            Layout = new List<object>
             {
-                new LayoutNode { Type = "field", PropertyId = "emailAddress" }
+                new { type = "field", propertyId = "emailAddress" }
             },
             Settings = new SchemaSettings { Name = "Login Form" }
         };
     }
+
+    public class Schema
+    {
+        [JsonProperty("version")]
+        public string Version { get; set; }
+
+        [JsonProperty("properties")]
+        public Dictionary<string, object> Properties { get; set; }
+
+        [JsonProperty("layout")]
+        public List<object> Layout { get; set; }
+
+        [JsonProperty("settings")]
+        public SchemaSettings Settings { get; set; }
+    }
+
+    public class SchemaSettings
+    {
+        [JsonProperty("name")]
+        public string Name { get; set; }
+    }
 }
 ```
 
-Keep schema classes aligned with the serialized schema names. The schema contains field definitions in `Properties`, layout nodes in `Layout`, and form-wide values in `Settings`. Read [form-schema.md](form-schema.md) for the complete schema model.
+Keep the C# property names mapped to their serialized schema names. `Dictionary<string, object>` and `List<object>` let the model include widget-specific properties and nested layout nodes without requiring a separate C# class for each node. Read [form-schema.md](form-schema.md) for the complete schema model.
 
 ## Form Builder properties
 
@@ -146,20 +175,41 @@ Use these ASP.NET Core tag-helper attributes on `<ejs-form-builder>`:
 | `toolboxCategories` | model expression | `null` | Configures toolbox categories. |
 | `toolboxItems` | model expression | `[]` | Supplies toolbox items and templates. |
 | `schema` | model expression or JSON | `null` | Loads the form schema for editing. |
+| `enableFileUploadImport` | `bool` | `false` | Enables file selection in the schema import dialog. |
+| `enableInlineEditing` | `bool` | `false` | Enables editing supported canvas text directly. |
+| `aiAssistantSettings` | `AIAssistantSettings` | disabled | Configures the optional AI Assistant. |
+| `designToolbarSettings` | `DesignToolbarSettings` | horizontal, `BottomCenter` | Configures the design toolbar's canvas position and orientation. |
 | `enableHtmlSanitizer` | `boolean` | `false` | Sanitizes HTML in custom templates. |
 
 Example:
 
 ```cshtml
+@page
+@model IndexModel
 <ejs-form-builder id="form-builder-control"
-                  schema="Model.FormSchema"
+                  schema="@Model.FormSchema"
                   allowExport="true"
                   enablePreview="true"
                   enablePersistence="false"
                   enableRtl="false"
                   mode="Developer"
-                  toolboxCategories="Model.ToolboxItemCategories">
+                  toolboxCategories="@Model.ToolboxItemCategories">
 </ejs-form-builder>
 ```
 
-The Templates tab is available in Developer mode. Use the toolbox and property panel to build the form, then inspect the JSON code view before exporting.
+The Templates tab is available in Developer mode. Use the toolbox and property panel to build the form, then inspect the JSON code view before exporting. Read [interactive-design-features.md](interactive-design-features.md) for AI Assistant settings and callbacks, inline editing, wizard paging, design toolbar placement, and file import.
+
+## Form Builder events
+
+The tag helper accepts JavaScript callback names for builder events. Configure the AI Assistant prompt callback with `aiAssistantPromptRequest`:
+
+```cshtml
+@page
+@model IndexModel
+<ejs-form-builder id="form-builder-control"
+                  aiAssistantSettings="@Model.AiAssistantSettings"
+                  aiAssistantPromptRequest="onAIAssistantPromptRequest">
+</ejs-form-builder>
+```
+
+The callback receives a `prompt` and a `source` of `build` or `preview`. Use `setSchema` for generated schemas and `setPreviewFormData` for preview values. See [interactive-design-features.md](interactive-design-features.md) for a complete PageModel and handler.

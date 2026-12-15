@@ -16,6 +16,17 @@
 | **Menu** | Dropdown with operators | Complex conditions, typed data, power users | Operators, multi-condition |
 | **Excel** | Checkbox list | Large categorical data, ENUM values | Multi-select, visual |
 
+### Set a Different Filter Type per Column
+
+Set `filter.type` on a column object (`Menu`, `CheckBox` or `Excel`), then call `refreshColumns()`:
+
+```javascript
+var grid = document.getElementById('grid').ej2_instances[0];
+var column = grid.getColumnByField('OrderDate');
+column.filter = { type: 'Excel' };
+grid.refreshColumns();
+```
+
 ---
 
 ## 1. FilterBar Filter

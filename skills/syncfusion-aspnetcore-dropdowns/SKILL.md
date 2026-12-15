@@ -318,6 +318,8 @@ public IActionResult GetCustomers([FromQuery] string skip = "0", [FromQuery] str
 | `ItemTemplate` | `itemTemplate` | Rich item rendering |
 | `ValueTemplate` | `valueTemplate` | Custom selected value display |
 | `GroupTemplate` | `groupTemplate` | Custom group headers |
+| `SummaryTagTemplate` | `summaryTagTemplate` | Compact bulk-selection summary (CheckBox mode only) |
+| `SummaryTagCount` | `summaryTagCount` | Threshold above which the `summaryTagTemplate` replaces chips |
 | `ShowClearButton` | `showClearButton` | Allow clearing selection |
 | `Enabled` | `enabled` | Conditional enable/disable |
 | `Readonly` | `readonly` | Display-only mode |
@@ -390,6 +392,7 @@ The Syncfusion MultiSelect Dropdown is a powerful component for selecting multip
 - Group template for category headers
 - Header and footer templates
 - No records template and action failure template
+- Summary Tag Template (`summaryTagTemplate` + `summaryTagCount`) — compact bulk-selection summary (CheckBox mode only)
 - Chip customization via `tagging` event and `setClass`
 - CSS customization for wrapper, chips, icons, popup
 - Icon support via `iconCss` field
@@ -1224,6 +1227,13 @@ The ListBox (`<ejs-listbox>`) is a list selection component that displays items 
 - Selection and event handling
 - Transfer patterns and best practices
 - Styling the transfer layout
+
+#### Virtualization
+📄 **Read:** [references/listbox-virtualization.md](references/listbox-virtualization.md)
+- `enableVirtualization="true"` with a fixed `height` for large datasets
+- No module injection needed for virtualization
+- Virtualization with checkbox selection and filtering
+- Programmatic add, remove and select with virtualization on
 
 #### Accessibility
 📄 **Read:** [references/listbox-accessibility.md](references/listbox-accessibility.md)

@@ -152,6 +152,7 @@ The `isPrimaryKey="true"` attribute is required on the key column — editing si
 **Choose your type:**
 - 📄 Read [references/filter-types.md](references/filter-types.md) — All filter types: FilterBar (inline text), Menu (operators), Excel (checkboxes)
 - 📄 Read [references/filter-operators.md](references/filter-operators.md) — All filter operators, syntax, wildcards, AND/OR logic
+- 📄 Read [references/filtering.md](references/filtering.md) — Advanced filtering (query builder) and date range filtering in the filter menu
 
 ### Searching
 📄 **Read:** [references/searching.md](references/searching.md)
@@ -166,18 +167,21 @@ The `isPrimaryKey="true"` attribute is required on the key column — editing si
 - Caption templates
 - Group footer aggregates
 - Lazy-load grouping
+- Expand groups by level (`defaultExpanded`, `isGroupOpenByDefault`) and sticky caption rows
 
 ### Selection
 📄 **Read:** [references/selection.md](references/selection.md)
 - Row, cell, and column selection modes
 - Checkbox selection
 - Multiple selection handling
+- Programmatic deselection and preventing row deselection
 - Selection events
 
 ### Editing
 📄 **Read:** [references/editing.md](references/editing.md)
 - Enable editing (allowEditing, allowAdding, allowDeleting)
 - Edit modes: Inline, Batch, Dialog
+- Undo and redo editing (`enableUndoRedo`)
 - Edit triggers (double-click, toolbar)
 - Custom edit templates
 - Validation rules
@@ -196,6 +200,24 @@ The `isPrimaryKey="true"` attribute is required on the key column — editing si
 - Built-in toolbar items
 - Custom toolbar buttons
 - Toolbar events
+
+### Formula Cells
+📄 **Read:** [references/formula.md](references/formula.md)
+- `allowFormula` columns, `formulaSettings`, formula syntax and built-in functions
+
+### Highlight Changes (Flash Cell)
+📄 **Read:** [references/highlight-changes.md](references/highlight-changes.md)
+- `enableHighlightOnDataChange`, `highlightSettings`, `flashCells`, CSS variables
+
+### Tool Panel
+📄 **Read:** [references/tool-panel.md](references/tool-panel.md)
+- Side bar with Columns, Filters, Edit and Custom panels
+- Left/Right position, Push/Over display
+
+### Status Bar
+📄 **Read:** [references/status-bar.md](references/status-bar.md)
+- Row count, selected row count and selected cell aggregates
+- Value formatting and custom panels
 
 ### Exporting to Excel
 📄 **Read:** [references/excel-export.md](references/excel-export.md)
@@ -350,12 +372,15 @@ The `isPrimaryKey="true"` attribute is required on the key column — editing si
 
 ### Performance Optimization
 📄 **Read:** [references/performance.md](references/performance.md)
-- Virtual scrolling for 10,000+ records
-- Infinite scrolling and progressive loading
-- Memory management and cleanup strategies
-- Bundle size optimization
-- Event debouncing and throttling
-- Performance benchmarking
+- Paging, virtual scrolling, infinite scrolling and column virtualization for large data
+- Column templates instead of `rowDataBound` / `queryCellInfo`
+- Individual scripts and CSS with CRG
+- `setCellValue` for live updates, adaptor operation order, `MaxJsonLength`, Excel row limit
+
+### DOM Virtualization
+📄 **Read:** [references/dom-virtualization.md](references/dom-virtualization.md)
+- Rendering only the rows in view
+- Dynamic row height with `setRowHeight`
 
 ### Accessibility & Compliance
 📄 **Read:** [references/accessibility.md](references/accessibility.md)

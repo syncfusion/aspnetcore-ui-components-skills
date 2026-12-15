@@ -494,7 +494,7 @@ Configures toolbar:
 **View Code (Index.cshtml)**:
 ```html
 @{
-    string[] toolbarItems = new string[] { "NewFolder", "Upload", "Cut", "Copy", "Paste", "Delete", "Download", "Rename", "SortBy", "Refresh", "Selection", "View", "Details" };
+    string[] toolbarItems = new string[] { "NewFolder", "Upload", "Cut", "Copy", "Paste", "Move", "Delete", "Download", "Rename", "SortBy", "Refresh", "Selection", "View", "Details" };
 }
 
 <ejs-filemanager id="filemanager">
@@ -513,8 +513,8 @@ Configures context menus:
 **View Code (Index.cshtml)**:
 ```html
 @{
-    string[] fileMenu = new string[] { "Open", "|", "Cut", "Copy", "|", "Delete", "Rename", "|", "Details" };
-    string[] folderMenu = new string[] { "Open", "|", "Cut", "Copy", "Paste", "|", "Delete", "Rename", "|", "Details" };
+    string[] fileMenu = new string[] { "Open", "|", "Cut", "Copy", "Move", "|", "Delete", "Rename", "|", "Details" };
+    string[] folderMenu = new string[] { "Open", "|", "Cut", "Copy", "Paste", "Move", "|", "Delete", "Rename", "|", "Details" };
     string[] layoutMenu = new string[] { "SortBy", "View", "Refresh", "|", "Paste", "|", "NewFolder", "Upload", "|", "Details", "|", "SelectAll" };
 }
 
@@ -1951,9 +1951,9 @@ public class FileData
 **View Code (Index.cshtml)**:
 ```html
 @{
-    string[] toolbarItems = new string[] { "NewFolder", "Upload", "Cut", "Copy", "Paste", "Delete", "Download", "Rename", "SortBy", "Refresh", "Selection", "View", "Details" };
-    string[] fileMenu = new string[] { "Open", "|", "Cut", "Copy", "|", "Delete", "Rename", "|", "Download", "Details" };
-    string[] folderMenu = new string[] { "Open", "|", "Cut", "Copy", "Paste", "|", "Delete", "Rename", "|", "Details" };
+    string[] toolbarItems = new string[] { "NewFolder", "Upload", "Cut", "Copy", "Paste", "Move", "Delete", "Download", "Rename", "SortBy", "Refresh", "Selection", "View", "Details" };
+    string[] fileMenu = new string[] { "Open", "|", "Cut", "Copy", "Move", "|", "Delete", "Rename", "|", "Download", "Details" };
+    string[] folderMenu = new string[] { "Open", "|", "Cut", "Copy", "Paste", "Move", "|", "Delete", "Rename", "|", "Details" };
     string[] layoutMenu = new string[] { "SortBy", "View", "Refresh", "|", "Paste", "|", "NewFolder", "Upload", "|", "Details", "|", "SelectAll" };
     var columns = new object[] {
         new { field = "name", headerText = "Name", minWidth = 120, width = "200" },

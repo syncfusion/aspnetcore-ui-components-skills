@@ -550,6 +550,45 @@ If files with the same name exist in the destination, the `renameFiles` array in
 
 ## Moving Files and Folders
 
+### Move Command (Move Dialog)
+
+The **Move** command relocates the selected files and folders to a destination folder chosen in a **Move** dialog, so you do not have to navigate to the destination as with Cut and Paste. It works on files, folders and multiple selections, from the toolbar and the context menu.
+
+**Flow:** select items → choose **Move** (toolbar or context menu) → pick the destination folder in the dialog → click **Move**.
+
+**Dialog rules:**
+- The **Move** button is unavailable when the destination is invalid: the item itself, one of its sub folders, or the folder that already contains it.
+- If the destination has an item with the same name, a duplicate-name prompt appears: choose **Move and rename** or skip.
+- If the dialog has no folders to show, it displays "No folders available".
+
+**Configuration:** `Move` is in the default toolbar and the default file/folder context menu. Add or remove `Move` in the toolbar settings and context menu settings tag helpers.
+
+```html
+<ejs-filemanager id="filemanager" beforeMove="onBeforeMove" move="onMove">
+    <e-filemanager-ajaxsettings url="/FileManager/FileOperations">
+    </e-filemanager-ajaxsettings>
+    <e-filemanager-toolbarsettings items="@(new string[] { "NewFolder", "Upload", "Cut", "Copy", "Paste", "Move", "Delete", "Download", "Rename", "SortBy", "Refresh", "Selection", "View", "Details" })">
+    </e-filemanager-toolbarsettings>
+    <e-filemanager-contextmenusettings file="@(new string[] { "Open", "|", "Cut", "Copy", "Move", "|", "Delete", "Download", "Rename", "|", "Details" })"
+                                       folder="@(new string[] { "Open", "|", "Cut", "Copy", "Paste", "Move", "|", "Delete", "Rename", "Download", "|", "Details" })">
+    </e-filemanager-contextmenusettings>
+</ejs-filemanager>
+
+<script>
+    function onBeforeMove(args) {
+        // args.cancel = true; // prevents the move
+        console.log(args.itemData, args.path, args.targetPath, args.isCopy);
+    }
+    function onMove(args) {
+        console.log('Move response received', args.itemData);
+    }
+</script>
+```
+
+**Events:** `beforeMove` (cancelable) and `move` (after the server responds) also fire for Cut/Copy and Paste and for drag and drop (`isCopy` is `true` for Copy). Argument list: [file-events.md](file-events.md#before-move).
+
+**Server:** the file service provider must support the `move` file operation (the controller's `FileOperations` handler needs a `case "move"`; request/response below).
+
 ### Programmatic Move Operation
 
 Move using cut and paste:

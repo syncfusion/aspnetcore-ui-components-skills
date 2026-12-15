@@ -58,6 +58,9 @@ Reference: https://help.syncfusion.com/cr/aspnetcore-js2/syncfusion.ej2.dropdown
 - `enabled` (boolean)
   - Specifies a value that indicates whether the component is enabled or not. Default: `true`.
 
+- `enableVirtualization` (boolean)
+  - Renders only the items in the visible viewport and recycles DOM nodes while scrolling. Takes effect only when `height` is also set. No module injection is needed. Default: `false`. See [listbox-virtualization.md](listbox-virtualization.md).
+
 - `enablePersistence` (boolean)
   - Enable or disable persisting component's state between page reloads. If enabled, `value` state will be persisted. Default: `false`.
 

@@ -5,6 +5,7 @@
 - [Built-in Aggregate Types](#built-in-aggregate-types)
 - [Footer Aggregate](#footer-aggregate)
 - [Child Aggregate](#child-aggregate)
+- [Format Aggregate Value](#format-aggregate-value)
 - [Custom Aggregate](#custom-aggregate)
 - [Multiple Aggregate Types](#multiple-aggregate-types-on-one-column)
 - [Aggregate in Export](#aggregate-in-excelexport-export)
@@ -45,7 +46,7 @@ Multiple types can be set on a single column as an array.
 
 ## Footer Aggregate
 
-Display aggregate values in the TreeGrid footer row:
+Display aggregate values in the TreeGrid footer row. `field` and `type` are the minimum properties of `e-treegrid-aggregate-column`. Use `footerTemplate` to render the value in a footer cell. Read the value in the template by its type name, for example `${Sum}`:
 
 ```cshtml
 <ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" childMapping="Children" treeColumnIndex="1">
@@ -94,21 +95,32 @@ Show aggregate values for child rows in the parent row footer using `showChildSu
 </ejs-treegrid>
 ```
 
-- `showChildSummary="true"` → aggregate shows in each parent row's footer
-- `showChildSummary="false"` (default) → aggregate shows only in the global footer
+- `showChildSummary="true"` → aggregate value for child rows shows in the parent row footer
+- `showChildSummary="false"` → aggregate shows only in the global footer
+
+---
+
+## Format Aggregate Value
+
+Use `format` on `e-treegrid-aggregate-column` to format the aggregate result:
+
+```cshtml
+<e-treegrid-aggregate-column field="price" columnName="price" type="Sum" format="C2"
+    footerTemplate="Total: ${Sum}"></e-treegrid-aggregate-column>
+```
 
 ---
 
 ## Custom Aggregate
 
-Provide a custom function to calculate the aggregate value. Use the `customAggregate` property and set `type="Custom"`:
+Provide a custom function to calculate the aggregate value. Set `type="Custom"` and assign the function name to `customAggregate`. Use `columnName` to name the column. Access the value in the template with the key `Custom`:
 
 ```cshtml
 <ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" childMapping="Children" treeColumnIndex="1">
     <e-treegrid-aggregates>
         <e-treegrid-aggregate>
             <e-treegrid-aggregate-columns>
-                <e-treegrid-aggregate-column field="Priority" type="Custom"
+                <e-treegrid-aggregate-column columnName="Priority" type="Custom"
                     customAggregate="customAggFn"
                     footerTemplate="High Priority: ${Custom}"></e-treegrid-aggregate-column>
             </e-treegrid-aggregate-columns>
@@ -122,10 +134,15 @@ Provide a custom function to calculate the aggregate value. Use the `customAggre
 </ejs-treegrid>
 
 <script>
-    function customAggFn(data, column) {
-        return data.result.filter(function(item) {
-            return item['Priority'] === 'High';
-        }).length;
+    function customAggFn(data) {
+        var countLength = 0;
+        ej.base.getValue('result', data).filter(function (item) {
+            var priority = ej.base.getValue('Priority', item);
+            if (priority === 'High') {
+                countLength++;
+            }
+        });
+        return countLength;
     }
 </script>
 ```
@@ -135,11 +152,11 @@ Provide a custom function to calculate the aggregate value. Use the `customAggre
 ## Multiple Aggregate Types on One Column
 
 ```cshtml
-<e-treegrid-aggregate-column field="Duration" type="Sum,Average"
+<e-treegrid-aggregate-column field="Duration" type="@(new string[] { "Sum", "Average" })"
     footerTemplate="Sum: ${Sum} | Avg: ${Average}"></e-treegrid-aggregate-column>
 ```
 
-> Multiple types on a single column require using a template to display them.
+> Multiple aggregates on one column are set with an array of types. They are supported only when an aggregate template is used.
 
 ---
 

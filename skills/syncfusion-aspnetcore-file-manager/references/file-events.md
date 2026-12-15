@@ -307,7 +307,7 @@ function onCopyComplete(args) {
 
 ### Before Move
 
-Triggered before files are moved:
+Triggered before the move operation starts (tag helper attribute `beforeMove`). It fires for the **Move** command (Move dialog), Cut/Copy and Paste, and drag and drop, so a handler cannot tell the Move dialog from Cut and Paste. See [file-operations.md](file-operations.md#move-command-move-dialog).
 
 ```html
 <ejs-filemanager id="filemanager"
@@ -318,11 +318,11 @@ Triggered before files are moved:
 
 <script>
 function onBeforeMove(args) {
-    console.log('Moving:', args.fileDetails.map(function(f) { return f.name; }));
-    console.log('To:', args.path);
-    
-    // Prevent moving to same location
-    if (args.path === args.fileDetails[0].path) {
+    console.log('Moving:', args.itemData.map(function(f) { return f.name; }));
+    console.log('From:', args.path, 'To:', args.targetPath, 'IsCopy:', args.isCopy);
+
+    // Prevent moving to a protected folder
+    if (args.targetPath === '/Protected/') {
         args.cancel = true;
     }
 }
@@ -330,13 +330,16 @@ function onBeforeMove(args) {
 ```
 
 **Event Arguments:**
-- `fileDetails` - Files being moved
-- `path` - Destination path
-- `cancel` - Set to true to prevent move
+- `cancel` - `beforeMove` only; set to `true` to prevent the move
+- `itemData` - Details of the items being moved
+- `path` - Current folder path
+- `targetPath` - Destination folder path (in `move` with the Move dialog it reflects the source folder)
+- `targetData` - Details of the destination folder
+- `isCopy` - `true` for Copy, `false` for Move
 
 ### File Moved
 
-Triggered after successful move:
+Triggered after the server responds to the move request (including when the server reports same-name items, before the duplicate-name prompt). It has the same arguments as `beforeMove` except `cancel`:
 
 ```html
 <ejs-filemanager id="filemanager"
@@ -349,8 +352,8 @@ Triggered after successful move:
 function onMove(args) {
     console.log('Files moved successfully');
     logAuditEvent('FILES_MOVED', {
-        files: args.fileDetails.map(function(f) { return f.name; }),
-        destination: args.path
+        files: args.itemData.map(function(f) { return f.name; }),
+        from: args.path
     });
 }
 </script>

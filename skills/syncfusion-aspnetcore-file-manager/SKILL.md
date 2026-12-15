@@ -27,7 +27,7 @@ The Syncfusion File Manager is a comprehensive, production-ready component for f
 - **Download files**: Enable single and multi-file downloads (with ZIP support)
 - **Rename files/folders**: Change names with validation and duplicate handling
 - **Copy files/folders**: Duplicate files between locations
-- **Move files/folders**: Cut and paste operations with conflict resolution
+- **Move files/folders**: Move dialog command (toolbar/context menu), cut and paste operations with conflict resolution
 - **Delete files/folders**: Remove items with confirmation dialogs
 - **Get file details**: Retrieve detailed metadata and properties
 
@@ -140,6 +140,7 @@ Navigate to the appropriate reference file based on your implementation needs:
 - Creating new folders programmatically
 - Renaming files and folders
 - Copying and pasting operations
+- Move command: Move dialog, `Move` toolbar/context menu item, `beforeMove`/`move` events and server `move` case
 - Cutting and moving operations
 - Deleting files and folders
 - Getting file/folder details

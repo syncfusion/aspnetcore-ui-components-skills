@@ -9,6 +9,7 @@
 - [Layout Switcher KeyTip](#layout-switcher-keytip)
 - [Tab Animation](#tab-animation)
 - [Display Options](#display-options)
+- [Overflow Priority for Items](#overflow-priority-for-items)
 - [Item Sizing](#item-sizing)
 - [Minimized State](#minimized-state)
 - [Responsive Example](#responsive-example)
@@ -243,6 +244,44 @@ Control when items appear using `displayOptions`:
 </e-ribbon-item>
 ```
 
+## Overflow Priority for Items
+
+The `overflowPriority` property (on a Ribbon item, applies to every item type) sets the order in which eligible Ribbon items move from the line into overflow as the width decreases.
+
+**When it applies:** only in the **Simplified** layout when **at least one group in the tab has `enableGroupOverflow`** enabled. Then group-level `priority` does not decide item overflow order. If no group enables group overflow, `overflowPriority` is ignored and group `priority` decides the order in which groups move into overflow in the Simplified layout.
+
+**Eligibility:** only items whose `displayOptions` is `Auto` or `Simplified | Overflow` can move into overflow. Items from groups with `enableGroupOverflow` go to that group's popup; items from other groups go to the tab's common overflow popup.
+
+**`RibbonOverflowPriority` values** (higher numeric value leaves the line first):
+
+| Priority | Value | Behavior |
+| --- | --- | --- |
+| `OverflowFirst` | `5` (default) | Moves into overflow first. |
+| `Low` | `4` | After all `OverflowFirst` items. |
+| `Medium` | `3` | After all `Low` items. |
+| `High` | `2` | After all `Medium` items. |
+| `Critical` | `1` | Stays on the line while any non-critical item remains. |
+
+- Same priority: the **rightmost** item moves into overflow first.
+- **Invalid value** (non-integer or outside `1`-`5`): treated as `RibbonOverflowPriority.OverflowFirst`.
+
+```cshtml
+<e-ribbon-item type="Button" overflowPriority="High">
+    <e-ribbon-buttonsettings content="Undo" iconCss="e-icons e-undo"></e-ribbon-buttonsettings>
+</e-ribbon-item>
+```
+
+Use `activeLayout=Simplified` on `ejs-ribbon` and `enableGroupOverflow=true` on the `e-ribbon-group` elements.
+
+**Narrowing and widening:**
+- Narrowing: eligible items overflow in the order above; `Critical` items stay on the line until all non-critical items have overflowed.
+- When the Ribbon keeps shrinking, it switches to the **common overflow popup**: items in group overflow popups move into it and `Critical` items begin moving into it.
+- Widening: `Critical` items return first. At the width where it switched, the group overflow popups are rebuilt before the rest return; the remaining items return in reverse priority order (`High`, `Medium`, `Low`, `OverflowFirst`) only when there is enough space; same priority: the **leftmost** returns first.
+
+**Default-priority groups:** when no item in a group has a non-default `overflowPriority` (all `OverflowFirst`), the group is a default priority group. If `enableGroupOverflow` is on and no item of the group remains on the line, the group overflow button is removed; the last item and the items in the group overflow popup move into the tab's common overflow popup.
+
+**`overflowPriority` vs group `priority`:** `RibbonItem.overflowPriority` is item-level and controls item overflow order in Simplified layout when at least one group has group overflow enabled. `RibbonGroup.priority` is group-level and controls group collapse/expand order in Classic layout and group overflow order in Simplified layout when no group enables group overflow.
+
 ## Item Sizing
 
 Item sizes change based on available space and layout.
@@ -383,7 +422,7 @@ Complete responsive ribbon with both layouts and sizing:
                     </e-ribbon-collections>
                 </e-ribbon-group>
 
-                <!-- Paragraph Group: Collapses first (higher priority) -->
+                <!-- Paragraph Group: Collapses first (highest priority value) -->
                 <e-ribbon-group header="Paragraph" orientation=Row isCollapsible=true priority=3>
                     <e-ribbon-collections>
                         <e-ribbon-collection>

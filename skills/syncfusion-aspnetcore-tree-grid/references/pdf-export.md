@@ -147,7 +147,8 @@ Customize PDF export behavior with `pdfExportProperties`:
 |----------|------|-------------|
 | `fileName` | string | Output PDF filename (without extension) |
 | `pageOrientation` | string | `'Portrait'` (default) or `'Landscape'` |
-| `pageSize` | string | `'A4'` (default), `'A3'`, `'A5'`, `'Letter'`, `'Note'`, etc. |
+| `pageSize` | string | `'A4'` (default), or one of: `Letter`, `Note`, `Legal`, `A0`–`A9`, `B0`–`B5`, `Archa`–`Arche`, `Flsa`, `HalfLetter`, `Letter11x17`, `Ledger` |
+| `includeHiddenColumn` | boolean | `true` exports columns with `visible="false"` |
 | `isCollapsedStatePersist` | boolean | Preserve collapsed state of parent rows |
 | `dataSource` | array | Custom data to export (optional) |
 | `theme` | object | Theme styling for PDF output |
@@ -196,40 +197,30 @@ Add custom headers and footers to PDF exports:
         if (args.item.id === 'TreeGrid_pdfexport') {
             const pdfExportProperties = {
                 fileName: 'TaskReport.pdf',
-                format: {
-                    // Custom header
-                    header: {
-                        headerRows: 2,
-                        rows: [
-                            {
-                                cells: [{
-                                    colSpan: 3,
-                                    value: 'Project Task Report',
-                                    style: { fontSize: 20, bold: true, alignment: 'Center' }
-                                }]
-                            },
-                            {
-                                cells: [{
-                                    colSpan: 3,
-                                    value: 'Generated: ' + new Date().toDateString(),
-                                    style: { fontSize: 10, italic: true }
-                                }]
-                            }
-                        ]
-                    },
-                    // Custom footer
-                    footer: {
-                        footerRows: 1,
-                        rows: [
-                            {
-                                cells: [{
-                                    colSpan: 3,
-                                    value: 'Confidential - Internal Use Only',
-                                    style: { fontSize: 10, italic: true, hAlign: 'Center' }
-                                }]
-                            }
-                        ]
-                    }
+                header: {
+                    fromTop: 0,
+                    height: 130,
+                    contents: [
+                        {
+                            type: 'Text',
+                            value: 'Project Task Report',
+                            position: { x: 0, y: 50 },
+                            style: { textBrushColor: '#000000', fontSize: 13 }
+                        }
+                    ]
+                },
+                footer: {
+                    fromBottom: 160,
+                    height: 150,
+                    contents: [
+                        {
+                            type: 'PageNumber',
+                            pageNumberType: 'Arabic',
+                            format: 'Page {$current} of {$total}',
+                            position: { x: 0, y: 25 },
+                            style: { textBrushColor: '#000000', fontSize: 10, hAlign: 'Center' }
+                        }
+                    ]
                 }
             };
             document.getElementById('TreeGrid').ej2_instances[0].pdfExport(pdfExportProperties);
@@ -237,6 +228,13 @@ Add custom headers and footers to PDF exports:
     }
 </script>
 ```
+
+Each header or footer has `fromTop` (header) or `fromBottom` (footer), a `height`, and a `contents` array. A `contents` item has one of these types:
+
+- `Text`: `value`, `position`, `style`.
+- `Line`: `points` (`x1`, `y1`, `x2`, `y2`) and `style` (`penColor`, `penSize`, `dashStyle`: `solid`, `dash`, `dot`, `dashdot`, `dashdotdot`).
+- `PageNumber`: `pageNumberType`, optional `format` such as `'Page {$current} of {$total}'`, `position`, `style`.
+- `Image`: `src` (a Base64 string), `position`, `size`.
 
 ### Header/Footer Style Properties:
 
@@ -372,6 +370,37 @@ function exportLandscapePdf() {
 
 ---
 
+## Export Hidden Columns and Show or Hide Columns
+
+Set `includeHiddenColumn: true` to export columns that have `visible="false"`:
+
+```javascript
+treegrid.pdfExport({ includeHiddenColumn: true });
+```
+
+To show or hide columns only during export, change `visible` in `toolbarClick` for the PDF Export item. Restore the previous state in `pdfExportComplete`.
+
+---
+
+## PDF Theme and Fonts
+
+The default font is Helvetica. Set `theme` in the export properties to change the header, record and caption fonts. Available families are `Helvetica`, `TimesRoman`, `Courier` and `Symbol`:
+
+```javascript
+var pdfExportProperties = {
+    theme: {
+        header: { font: new ej.pdfexport.PdfStandardFont(ej.pdfexport.PdfFontFamily.TimesRoman, 11, PdfFontStyle.Bold) },
+        caption: { font: new ej.pdfexport.PdfStandardFont(ej.pdfexport.PdfFontFamily.TimesRoman, 9) },
+        record: { font: new ej.pdfexport.PdfStandardFont(ej.pdfexport.PdfFontFamily.TimesRoman, 10) }
+    }
+};
+treegrid.pdfExport(pdfExportProperties);
+```
+
+The official guide also shows how to use a custom font file in `theme`.
+
+---
+
 ## Server-Side PDF Export
 
 Handle PDF export on the server for advanced processing:
@@ -390,31 +419,32 @@ Handle PDF export on the server for advanced processing:
 
 **`TreeGridController.cs` — Server-side handling:**
 ```csharp
-using Syncfusion.EJ2.TreeGrid;
-
-[HttpPost]
-public IActionResult PdfExport([FromBody] string gridModel)
+public IActionResult PdfExport(string treeGridModel)
 {
-    TreeGridExcelExportProperties exportProperties = new TreeGridExcelExportProperties();
-    TreeGridPdfExportProperties pdfExportProperties = new TreeGridPdfExportProperties();
-    
-    // Set custom filename
-    pdfExportProperties.FileName = "TreeGrid_Report.pdf";
-    
-    // Fetch TreeGrid data
-    var data = GetTreeGridData();  // Your data retrieval method
-    
-    // Perform server-side export
-    TreeGridExcelExport excelExport = new TreeGridExcelExport();
-    return excelExport.PdfExport<TaskModel>(pdfExportProperties, data);
+    if (treeGridModel == null)
+    {
+        return View();
+    }
+    TreeGridExcelExport exp = new TreeGridExcelExport();
+    Syncfusion.EJ2.TreeGrid.TreeGrid gridProperty = ConvertTreeGridObject(treeGridModel);
+    return exp.ExportToPdf<TreeData>(gridProperty, TreeData.GetDefaultData());
 }
 
-private List<TaskModel> GetTreeGridData()
+private Syncfusion.EJ2.TreeGrid.TreeGrid ConvertTreeGridObject(string gridProperty)
 {
-    // Fetch data from database or service
-    return _taskService.GetAllTasks();
+    Syncfusion.EJ2.TreeGrid.TreeGrid TreeGridModel = (Syncfusion.EJ2.TreeGrid.TreeGrid)Newtonsoft.Json.JsonConvert.DeserializeObject(gridProperty, typeof(Syncfusion.EJ2.TreeGrid.TreeGrid));
+    TreeGridColumnModel cols = (TreeGridColumnModel)Newtonsoft.Json.JsonConvert.DeserializeObject(gridProperty, typeof(TreeGridColumnModel));
+    TreeGridModel.Columns = cols.columns;
+    return TreeGridModel;
+}
+
+public class TreeGridColumnModel
+{
+    public List<TreeGridColumn> columns { get; set; }
 }
 ```
+
+Install `Syncfusion.EJ2` and `Syncfusion.EJ2.TreeGridExport` from NuGet. The client calls `serverPdfExport` with the action URL, as in the official sample.
 
 ---
 

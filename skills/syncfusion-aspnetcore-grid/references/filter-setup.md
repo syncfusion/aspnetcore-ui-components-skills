@@ -175,6 +175,10 @@ grid.filterByColumn('Freight', 'greaterThan', 100);
 grid.filterByColumn('OrderID', 'equal', 10248);
 grid.filterByColumn('CustomerID', 'startswith', 'VIN');
 
+// Multiple values for one column (matches any value)
+grid.clearFiltering();
+grid.filterByColumn('CustomerID', 'equal', ['VINET', 'TOMSP', 'ERNSH']);
+
 // Clear all filters
 grid.clearFiltering();
 </script>

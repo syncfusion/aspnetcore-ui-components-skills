@@ -168,6 +168,7 @@ public class LayoutNode
 ```
 
 The project may organize the page model and schema classes in separate files; keep the `Schema`, property, and layout classes accessible to the Razor Page.
+For complete page, matrix, and dynamic panel models using flexible C# schema collections, see [Pages, Matrix, and Dynamic Panel](pages-matrix-dynamic-panel.md).
 
 ## Run the application
 

@@ -7,9 +7,10 @@ Templates display third-party components inside ASP.NET Core Form Builder fields
 Map a template to a widget with `type` and set the template identifier with `template`:
 
 ```cshtml
+@page
 @model IndexModel
 
-<ejs-form-builder schema="Model.FormSchema" id="form-builder-control">
+<ejs-form-builder schema="@Model.FormSchema" id="form-builder-control">
     <e-form-builder-toolbox-items>
         <e-form-builder-toolbox-item type="Textbox" template="#inputTemplate">
         </e-form-builder-toolbox-item>

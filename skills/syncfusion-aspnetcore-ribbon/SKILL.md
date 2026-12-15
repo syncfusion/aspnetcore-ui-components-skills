@@ -69,6 +69,7 @@ A comprehensive skill for implementing the Syncfusion EJ2 Ribbon component in AS
 - Simplified layout (compact, single-row)
 - Layout switching
 - Responsive resizing behavior
+- Overflow priority for items (`overflowPriority`, `RibbonOverflowPriority` values, overflow/restore order, group `priority` difference)
 - Item sizing progression (Large → Medium → Small)
 - Minimized state
 - Hide layout switcher option

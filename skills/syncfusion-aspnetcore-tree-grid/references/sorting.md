@@ -53,13 +53,15 @@ Enable sorting by setting `allowSorting="true"` on `<ejs-treegrid>`.
 Pre-sort columns when the TreeGrid first renders using `e-treegrid-sortsettings`:
 
 ```cshtml
+@{
+    List<object> cols = new List<object>();
+    cols.Add(new { field = "category", direction = "Ascending" });
+    cols.Add(new { field = "orderName", direction = "Descending" });
+}
+
 <ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" allowSorting="true"
               childMapping="subTasks" treeColumnIndex="1">
-    <e-treegrid-sortsettings>
-        <e-treegrid-sortsettings-columns>
-            <e-treegrid-sortsettings-column field="category" direction="Ascending"></e-treegrid-sortsettings-column>
-        </e-treegrid-sortsettings-columns>
-    </e-treegrid-sortsettings>
+    <e-treegrid-sortsettings columns="cols"></e-treegrid-sortsettings>
     <e-treegrid-columns>
         <e-treegrid-column field="category"  headerText="Category"   width="90"></e-treegrid-column>
         <e-treegrid-column field="orderName" headerText="Order Name" width="180"></e-treegrid-column>

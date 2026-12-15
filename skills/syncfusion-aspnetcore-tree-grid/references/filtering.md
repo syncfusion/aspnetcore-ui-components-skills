@@ -133,7 +133,24 @@ Apply a filter predicate when the grid first renders using `columns` in `e-treeg
 | `LessThan` | Less than | Number, Date |
 | `LessThanOrEqual` | Less than or equal | Number, Date |
 
-Default operator is `Equal`.
+The default operator for string columns is `StartsWith`. Date and Boolean columns always use `Equal`.
+
+To change the string default, extend `filterModule.filterOperators` in the `dataBound` event. This sample makes `contains` the default:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" dataBound="dataBound" childMapping="Children"
+              treeColumnIndex="1" allowFiltering="true">
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="190"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function dataBound(args) {
+        Object.assign(this.grid.filterModule.filterOperators, { startsWith: 'contains' });
+    }
+</script>
+```
 
 ---
 

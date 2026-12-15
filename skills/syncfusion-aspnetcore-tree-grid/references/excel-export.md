@@ -60,7 +60,7 @@ treegrid.excelExport();
 
 ## Export Options
 
-Customize the Excel export output with `TreeGridExcelExportProperties`:
+Customize the Excel export output by passing an export properties object to `excelExport()`:
 
 ```cshtml
 <ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" childMapping="Children"
@@ -241,35 +241,107 @@ function onExcelAggregateCell(args) {
 
 ---
 
+## Export Hidden Columns
+
+Set `includeHiddenColumn: true` to export columns that have `visible="false"`:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" dataSource="@ViewBag.datasource" height="220" childMapping="Children"
+              treeColumnIndex="1" toolbar="@(new List<string>() { "ExcelExport" })" allowExcelExport="true"
+              toolbarClick="toolbarClick">
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" width="90"></e-treegrid-column>
+        <e-treegrid-column field="Duration" headerText="Duration" width="80" visible="false"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function toolbarClick(args) {
+        if (args.item.text === 'Excel Export') {
+            var treegrid = document.getElementById("TreeGrid").ej2_instances[0];
+            treegrid.excelExport({ includeHiddenColumn: true });
+        }
+    }
+</script>
+```
+
+To show or hide columns only for the export, change `visible` in `toolbarClick` when `args.item.text` is `Excel Export`. Restore the previous state in `excelExportComplete`.
+
+---
+
 ## Server-Side Export
 
-Handle Excel export on the server for large datasets or complex processing:
+Handle Excel export on the server for large datasets or complex processing. The server export is in the `Syncfusion.EJ2` and `Syncfusion.EJ2.TreeGridExport` NuGet packages:
 
 **Client-side trigger:**
 ```javascript
 document.getElementById('TreeGrid').ej2_instances[0].serverExcelExport(
-    '/api/treegrid/excelexport'
+    '/TreeGrid/ExcelExport'
 );
 ```
 
 **Server-side controller (C#):**
 ```csharp
-[HttpPost]
-public IActionResult ExcelExport(string gridModel)
+public IActionResult ExcelExport(string treeGridModel)
 {
-    GridExcelExport exportObject = new GridExcelExport();
-    TreeGridExcelExportProperties exportProperties = new TreeGridExcelExportProperties();
-    
-    // Set custom filename
-    exportProperties.FileName = "TreeGrid_ServerExport.xlsx";
-    
-    // Get data from database or ViewBag
-    List<TaskModel> data = TreeData.GetDefaultData();
-    
-    // Export and return Excel file
-    return exportObject.ExcelExport<TaskModel>(exportProperties, data);
+    if (treeGridModel == null)
+    {
+        return View();
+    }
+    TreeGridExcelExport exp = new TreeGridExcelExport();
+    Syncfusion.EJ2.TreeGrid.TreeGrid gridProperty = ConvertTreeGridObject(treeGridModel);
+    return exp.ExportToExcel<TreeData>(gridProperty, TreeData.GetDefaultData());
+}
+
+private Syncfusion.EJ2.TreeGrid.TreeGrid ConvertTreeGridObject(string gridProperty)
+{
+    Syncfusion.EJ2.TreeGrid.TreeGrid TreeGridModel = (Syncfusion.EJ2.TreeGrid.TreeGrid)Newtonsoft.Json.JsonConvert.DeserializeObject(gridProperty, typeof(Syncfusion.EJ2.TreeGrid.TreeGrid));
+    TreeGridColumnModel cols = (TreeGridColumnModel)Newtonsoft.Json.JsonConvert.DeserializeObject(gridProperty, typeof(TreeGridColumnModel));
+    TreeGridModel.Columns = cols.columns;
+    return TreeGridModel;
+}
+
+public class TreeGridColumnModel
+{
+    public List<TreeGridColumn> columns { get; set; }
 }
 ```
+
+### CSV Export on the Server
+
+Export to CSV with `serverCsvExport`. The toolbar uses the `CsvExport` item. The official CSV sample does not set `allowExcelExport`:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" dataSource="ViewBag.dataSource" height="366" childMapping="Children"
+              toolbarClick="toolbarClick" toolbar="@(new List<string>() { "CsvExport" })" treeColumnIndex="1">
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" textAlign="Right" width="95"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="220"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function toolbarClick(args) {
+        var gridObj = document.getElementById("TreeGrid").ej2_instances[0];
+        gridObj.serverCsvExport("@Url.Action("CsvExport", "TreeGrid")");
+    }
+</script>
+```
+
+```csharp
+public IActionResult CsvExport(string treeGridModel)
+{
+    if (treeGridModel == null)
+    {
+        return View();
+    }
+    TreeGridExcelExport exp = new TreeGridExcelExport();
+    Syncfusion.EJ2.TreeGrid.TreeGrid gridProperty = ConvertTreeGridObject(treeGridModel);
+    return exp.ExportToCsv<TreeData>(gridProperty, TreeData.GetDefaultData());
+}
+```
+
+The official page names the client method `serverCsvExport` in its text, and its CSV sample calls `serverPdfExport` with the `CsvExport` URL. Confirm the method name against the TreeGrid API before you rely on it.
 
 **Benefits of server-side export:**
 - Handle datasets larger than browser memory

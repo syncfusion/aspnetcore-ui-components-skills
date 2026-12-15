@@ -303,6 +303,13 @@ var badData = new List<TreeGridItem>
 - Sticky header, row/column virtualization, and infinite scrolling
 - Performance optimization for large datasets
 
+### DOM Virtualization
+📄 **Read:** [references/dom-virtualization.md](references/dom-virtualization.md)
+- `enableDomVirtualization` with `domVirtualizationSettings` (rowBuffer, maxPoolSize, autoRowHeight)
+- Fixed height requirement, row height options, and detail template height
+- 100,000+ row configuration and troubleshooting
+- Differs from virtual scroll mode (`enableVirtualization`)
+
 ### Adaptive Layout
 📄 **Read:** [references/adaptive.md](references/adaptive.md)
 - Responsive UI with `enableAdaptiveUI` for mobile and tablet devices
@@ -398,7 +405,7 @@ var badData = new List<TreeGridItem>
 
 ### Accessibility
 📄 **Read:** [references/accessibility.md](references/accessibility.md)
-- WCAG 2.1 compliance
+- WCAG 2.2 AA compliance
 - Keyboard navigation
 - ARIA attributes
 - Screen reader support

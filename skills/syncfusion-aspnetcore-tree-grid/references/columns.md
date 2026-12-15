@@ -61,7 +61,7 @@ Column definitions map data source fields to visual columns using the `field` pr
 **Important Notes**:
 - `textAlign="Right"` is NOT valid for the tree column (the column at `treeColumnIndex`)
 - If `field` property is not specified, the column cannot perform sorting, filtering, or editing
-- If `headerText` is not defined, column renders with empty header
+- If both `field` and `headerText` are not defined, column renders with empty header
 
 ---
 
@@ -449,6 +449,31 @@ Span multiple columns for specific rows using `queryCellInfo`:
     }
 </script>
 ```
+
+### Column Spanning via API
+
+Set `enableColumnSpan="true"` on the TreeGrid. Adjacent cells in the same row that hold the same value merge automatically, which removes repeated data. To exclude a column, set `EnableColumnSpan="false"` on that column:
+
+```cshtml
+<ejs-treegrid id="TreeGrid" dataSource="@ViewBag.DataSource" enableColumnSpan="true"
+              childMapping="Children" treeColumnIndex="0">
+    <e-treegrid-columns>
+        <e-treegrid-column field="ActivityName" headerText="Phase Name" width="250"></e-treegrid-column>
+        <e-treegrid-column field="Status" headerText="Status" width="160"></e-treegrid-column>
+        <e-treegrid-column field="MaterialCost" headerText="Material Cost" width="160" enableColumnSpan="false"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+```
+
+Column spanning via API is not compatible with these features:
+
+- Virtualization
+- Infinite scrolling
+- Row drag and drop
+- Column virtualization
+- Detail template
+- Editing
+- Export
 
 ---
 

@@ -8,6 +8,7 @@
 - [Footer Template](#footer-template)
 - [No Records Template](#no-records-template)
 - [Action Failure Template](#action-failure-template)
+- [Summary Tag Template](#summary-tag-template)
 - [Chip Customization (Tagging Event)](#chip-customization-tagging-event)
 - [CSS Customization Reference](#css-customization-reference)
   - [Wrapper Background](#wrapper-background)
@@ -231,6 +232,90 @@ function retryLoad() {
 }
 </script>
 ```
+
+---
+
+## Summary Tag Template
+
+The Summary Tag Template displays selected items as a formatted summary text inside the input field instead of listing every selection individually. This is especially useful in `CheckBox` mode (with the SelectAll option) when working with large datasets — it significantly improves performance for bulk selections.
+
+`summaryTagCount` and `summaryTagTemplate` are passed as **plain attributes** on the `<ejs-multiselect>` tag. They are not script templates — the `summaryTagTemplate` string supports `${ ... }` placeholder tokens that the template engine replaces at runtime.
+
+### Property Defaults
+
+| Property | Type | Default | Purpose |
+|---|---|---|---|
+| `summaryTagCount` | `number` | `0` | Threshold that triggers summary template display |
+| `summaryTagTemplate` | `string` | `'${selectedCount} items selected'` | Customizable string template for displaying selected items in the input field |
+
+### Placeholder Tokens
+
+The following `${ ... }` tokens can be used inside the `summaryTagTemplate` string:
+
+| Token | Description |
+|---|---|
+| `${selectedCount}` | Total count of currently selected items |
+| `${totalCount}` | Total number of items in the data source |
+
+### Basic Summary Tag Template (Inline String)
+
+Pass `summaryTagCount` and `summaryTagTemplate` as inline attribute values:
+
+```cshtml
+<ejs-multiselect id="employees"
+    dataSource="@ViewBag.Employees"
+    placeholder="Select employees"
+    mode="CheckBox"
+    showSelectAll="true"
+    summaryTagCount="2"
+    summaryTagTemplate="\${selectedCount} of \${totalCount} items selected">
+    <e-multiselect-fields text="FirstName" value="EmpId"></e-multiselect-fields>
+</ejs-multiselect>
+```
+
+### Basic Summary Tag Template (Script Template)
+
+For richer markup, define the template in a `<script type="text/x-template">` block:
+
+```cshtml
+<script id="summaryTagTemplate" type="text/x-template">
+    <span class="summary-tag">${selectedCount} of ${totalCount} items selected</span>
+</script>
+
+<ejs-multiselect id="employees"
+    dataSource="@ViewBag.Employees"
+    placeholder="Select employees"
+    mode="CheckBox"
+    showSelectAll="true"
+    summaryTagCount="3"
+    summaryTagTemplate="#summaryTagTemplate">
+    <e-multiselect-fields text="FirstName" value="EmpId"></e-multiselect-fields>
+</ejs-multiselect>
+
+<style>
+.summary-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+.summary-tag .summary-count { font-weight: 600; color: #1565c0; }
+.summary-tag .summary-divider { color: #90a4ae; margin: 0 4px; }
+.summary-tag .summary-total { color: #546e7a; }
+</style>
+```
+
+### Default Behavior (No Template Provided)
+
+When `summaryTagTemplate` is not provided, the component falls back to the built-in placeholder `'${selectedCount} items selected'`. Combined with the default `summaryTagCount="0"`, the summary text is rendered as soon as at least one item is selected. Provide both properties when you want to suppress the default format, change the threshold, or render the `${totalCount}` token.
+
+### Limitations
+
+> **Note:** Summary Tag Template only works in `CheckBox` mode because it has a built-in SelectAll option for bulk selection, which is what triggers the need for performance optimization. Other modes (`Default`, `Box`, `Delimiter`) don't support SelectAll and use different display formats, making template-based formatting unnecessary.
 
 ---
 

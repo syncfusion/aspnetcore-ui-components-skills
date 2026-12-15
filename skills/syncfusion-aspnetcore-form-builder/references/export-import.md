@@ -28,7 +28,7 @@ Bind the exported schema through the `schema` attribute:
 @using Syncfusion.EJ2.FormBuilder
 
 <ejs-form-builder id="form-builder-control"
-                  schema="Model.FormSchema">
+                  schema="@Model.FormSchema">
 </ejs-form-builder>
 ```
 
@@ -63,3 +63,14 @@ public class IndexModel : PageModel
 ```
 
 This loads the schema so the builder can continue editing the same form definition.
+
+The `schema` attribute should receive the complete schema, including `properties`, `layout`, and `settings`. Keep nested page, matrix, and dynamic panel nodes intact when importing. File upload is disabled by default; enable it with `enableFileUploadImport="true"`:
+
+```cshtml
+<ejs-form-builder id="form-builder-control"
+                  schema="@Model.FormSchema"
+                  enableFileUploadImport="true">
+</ejs-form-builder>
+```
+
+For the supported schema structures, see [Interactive Authoring and Design](interactive-design-features.md) and [Matrix and Dynamic Panel](matrix-and-dynamic-panel.md).

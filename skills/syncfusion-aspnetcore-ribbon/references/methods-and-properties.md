@@ -93,7 +93,7 @@
 | `id` | string | "" | Unique group identifier |
 | `keyTip` | string | "" | Alt+key shortcut |
 | `isCollapsible` | bool | true | Allow group collapse |
-| `priority` | int | 0 | Collapse priority (lower = collapse first) |
+| `priority` | int | 0 | Collapse priority (higher = collapse first; lower = expand first). See [layouts-display-modes.md](layouts-display-modes.md#overflow-priority-for-items) for item-level `overflowPriority` |
 | `enableGroupOverflow` | bool | false | Show overflow menu |
 | `orientation` | string | "Row" | Layout (Row, Column) |
 | `groupIconCss` | string | "" | Icon CSS class |

@@ -7,6 +7,8 @@
 - [Toolbar Click Event](#toolbar-click-event)
 - [Disable Toolbar Items](#disable-toolbar-items)
 - [Toolbar Template](#toolbar-template)
+- [Toolbar at the Bottom of the Grid](#toolbar-at-the-bottom-of-the-grid)
+- [Customize Toolbar Buttons with CSS](#customize-toolbar-buttons-with-css)
 
 ## When to Use This
 
@@ -121,3 +123,48 @@ grid.toolbarModule.enableItems(['Grid_edit', 'Grid_delete'], true);  // enable
 ## Toolbar Template
 
 Define a completely custom toolbar using `toolbarTemplate` property with an inline template.
+
+---
+
+## Toolbar at the Bottom of the Grid
+
+In the `created` event, move the `.e-toolbar` element to the end of the grid element:
+
+```cshtml
+<ejs-grid id="grid" dataSource="@ViewBag.dataSource" toolbar="@(new List<string>() {"Print","Search"})" created="created" height="348px">
+    <e-grid-columns>
+        <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" isPrimaryKey="true" width="120"></e-grid-column>
+        <e-grid-column field="CustomerID" headerText="Customer ID" width="140"></e-grid-column>
+        <e-grid-column field="Freight" headerText="Freight" textAlign="Right" format="C" width="120"></e-grid-column>
+        <e-grid-column field="OrderDate" headerText="Order Date" textAlign="Right" format="yMd" width="140"></e-grid-column>
+    </e-grid-columns>
+</ejs-grid>
+<script>
+    function created() {
+        let toolbar = this.element.querySelector('.e-toolbar');
+        this.element.appendChild(toolbar);
+    }
+</script>
+```
+
+---
+
+## Customize Toolbar Buttons with CSS
+
+Style the built-in toolbar buttons with CSS. This example changes the button background:
+
+```css
+.e-grid .e-toolbar .e-tbar-btn .e-icons,
+.e-grid .e-toolbar .e-toolbar-items .e-toolbar-item .e-tbar-btn {
+    background: #add8e6;
+}
+```
+
+To show only icons, hide the button text:
+
+```css
+.e-grid .e-toolbar .e-tbar-btn-text,
+.e-grid .e-toolbar .e-toolbar-items .e-toolbar-item .e-tbar-btn-text {
+    display: none;
+}
+```

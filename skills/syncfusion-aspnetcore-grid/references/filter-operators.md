@@ -50,6 +50,42 @@ The Grid supports 20+ filter operators for different data types. Set operators v
 | Boolean | `equal` |
 | Date | `equal` |
 
+### Wildcard and LIKE Patterns
+
+Both apply to string columns and match a text pattern.
+
+**Wildcard** uses `*` and can combine several patterns:
+
+| Pattern | Matches |
+|---------|---------|
+| `a*b` | Starts with "a" and ends with "b" |
+| `a*` | Starts with "a" |
+| `*b` | Ends with "b" |
+
+**LIKE** uses `%` for a single pattern. It works in the filter menu, in the filter bar when `showFilterBarOperator` is enabled, and in the Excel custom filter:
+
+| Pattern | Matches |
+|---------|---------|
+| `%ab%` | Contains "ab" |
+| `ab%` | Starts with "ab" |
+| `%ab` | Ends with "ab" |
+
+```cshtml
+<ejs-grid id="Grid" dataSource="@ViewBag.DataSource" allowFiltering="true">
+    <e-grid-filterSettings showFilterBarOperator="true"></e-grid-filterSettings>
+</ejs-grid>
+```
+
+### Change the Default Operator for a Column
+
+Set `filter.operator` on a column object at runtime. Pick an operator valid for the column type (for example `contains` for strings, `greaterThan` for numbers):
+
+```javascript
+var grid = document.getElementById('grid').ej2_instances[0];
+var column = grid.getColumnByField('CustomerID');
+column.filter = { operator: 'contains' };
+```
+
 ---
 
 ## Using Filter Operators

@@ -62,7 +62,7 @@ When `enablePersistence` is `true`, the following are saved to `localStorage`:
 
 ## Restore TreeGrid State
 
-The persisted state is automatically restored on the next page load. The TreeGrid reads from `localStorage` using the key `treegrid-{treeGridId}`.
+The persisted state is automatically restored on the next page load. The TreeGrid reads from `localStorage` using the key `treegrid` plus the TreeGrid ID (for example, `treegridTreeGrid` for an ID of `TreeGrid`).
 
 > 🔒 **Security Warning:** `localStorage` and `sessionStorage` store data **unencrypted** in the browser. **Never store sensitive data** (passwords, tokens, PII, payment info, user secrets, authentication credentials) in persisted TreeGrid state. State persistence is safe for **UI state only** (expand/collapse state, page number, sort order, column visibility, filter selections). For sensitive configuration or user data, use secure server-side session storage instead.
 

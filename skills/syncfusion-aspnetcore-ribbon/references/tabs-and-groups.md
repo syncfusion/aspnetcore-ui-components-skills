@@ -184,7 +184,7 @@ Allow collapse:
 Control which groups collapse first when space is limited:
 
 ```razor
-<!-- Collapses first (higher priority number) -->
+<!-- Collapses first (highest priority value) -->
 <e-ribbon-group header="Advanced" priority=3>
     <!-- Items -->
 </e-ribbon-group>
@@ -194,7 +194,7 @@ Control which groups collapse first when space is limited:
     <!-- Items -->
 </e-ribbon-group>
 
-<!-- Collapses last (lower priority = expand first) -->
+<!-- Collapses last (lowest priority value = expands first) -->
 <e-ribbon-group header="Clipboard" priority=1>
     <!-- Items -->
 </e-ribbon-group>
@@ -222,7 +222,7 @@ Show overflow button for individual group:
     <e-ribbon-tabs>
         <e-ribbon-tab header="Home">
             <e-ribbon-groups>
-                <!-- High priority: Most important, expand first -->
+                <!-- Lowest priority value (1): Most important, expands first, collapses last -->
                 <e-ribbon-group header="Clipboard" priority=1 isCollapsible=false>
                     <e-ribbon-collections>
                         <e-ribbon-collection>
@@ -248,7 +248,7 @@ Show overflow button for individual group:
                     </e-ribbon-collections>
                 </e-ribbon-group>
 
-                <!-- Low priority: Collapses first -->
+                <!-- Highest priority value (3): Collapses first -->
                 <e-ribbon-group header="Advanced" priority=3>
                     <e-ribbon-collections>
                         <e-ribbon-collection>

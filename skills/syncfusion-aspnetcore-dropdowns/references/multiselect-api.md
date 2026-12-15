@@ -123,6 +123,8 @@ For model binding:
 | `EnableVirtualization` | `enableVirtualization` | bool | false | Enable virtual scrolling for large datasets |
 | `EnablePersistence` | `enablePersistence` | bool | false | Persist `value` selection in localStorage across page reloads |
 | `SortOrder` | `sortOrder` | object | null | Sort data: `None`, `Ascending`, `Descending` |
+| `SummaryTagCount` | `summaryTagCount` | number | `0` | Threshold that triggers summary template display |
+| `SummaryTagTemplate` | `summaryTagTemplate` | string | `'${selectedCount} items selected'` | Customizable string template for displaying selected items in the input field |
 | `IsDeviceFullScreen` | `isDeviceFullScreen` | bool | true | Open popup full-screen on mobile when filtering |
 
 ---

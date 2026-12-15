@@ -95,7 +95,7 @@ Trigger copy programmatically using external buttons with the `copy()` method:
 
     function copyWithHeader() {
         const treeGridInstance = document.getElementById('TreeGrid').ej2_instances[0];
-        treeGridInstance.copy('WithHeader');  // Copy with header row
+        treeGridInstance.copy(true);  // Copy with header row
     }
 </script>
 ```
@@ -171,7 +171,7 @@ AutoFill allows copying cell values and dragging to auto-fill adjacent cells. En
 ### Requirements for AutoFill:
 
 - [ ] `enableAutoFill="true"`
-- [ ] `selectionMode="Cell"` with `cellSelectionMode="Box"`
+- [ ] `mode="Cell"` with `cellSelectionMode="Box"` in `selectionSettings`
 - [ ] Batch editing enabled
 - [ ] Primary key defined
 
