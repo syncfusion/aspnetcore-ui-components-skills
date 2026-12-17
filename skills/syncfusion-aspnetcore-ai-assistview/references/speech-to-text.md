@@ -18,10 +18,9 @@ The Syncfusion ASP.NET Core AI AssistView control integrates `Speech-to-Text` fu
 Before integrating `Speech-to-Text`, ensure the following:
 
 1. The Syncfusion AI AssistView control is properly set up in your ASP.NET Core application.
-    - [ASP.NET Core Getting Started Guide](../getting-started)
+    - [ASP.NET Core Getting Started Guide](getting-started.md)
 
-2. The AI AssistView control is integrated with [Azure OpenAI](https://azure.microsoft.com/en-us/products/ai-foundry/models/openai).
-    - [Integration of Azure OpenAI With ASP.NET Core AI AssistView control](../ai-integrations/openai-integration)
+2. The AI AssistView control is integrated with [Azure OpenAI](https://azure.microsoft.com/en-us/products/ai-foundry/models/openai), or with another AI service as described in [AI Service Integrations](ai-service-integrations.md).
 
 ## Enable built-in speech-to-text
 
@@ -686,9 +685,9 @@ The speech-to-text functionality provides events like `onStart` (when recognitio
     }
 
     function onTranscriptChanged(args) {
-        // Access transcript from various possible property names
-        const currentTranscript = args.text || args.value || args.transcript || (args.result && args.result.transcript) || '';
-        const isFinal = args.isFinal || args.final || (args.result && args.result.isFinal) || false;
+        // args.transcript is the current text; args.isInterimResult is true while the phrase is still changing
+        const currentTranscript = args.transcript || '';
+        const isFinal = !args.isInterimResult;
         
         // Store the transcript for use in onSpeechStop
         if (currentTranscript) {
@@ -965,3 +964,7 @@ namespace WebApplication.Pages
 ## Browser Compatibility
 
 The `SpeechToText` control relies on the [Speech Recognition API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), which has limited browser support. Refer to the [Browser Compatibility](https://ej2.syncfusion.com/aspnetcore/documentation/speech-to-text/speech-recognition#browser-support) section for detailed information.
+
+## Voice Mode
+
+For a live voice conversation in which the assistant listens, answers aloud and listens again, see [Voice Mode](voice-mode.md).

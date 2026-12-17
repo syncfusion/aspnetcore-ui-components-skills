@@ -50,7 +50,7 @@ By setting toolbarPosition as `Bottom`, footer items will be rendered at the bot
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -105,7 +105,7 @@ You can use the `e-aiassistview-footertoolbarsettings` tag helper to add custom 
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -144,7 +144,7 @@ The `ItemClick` event is triggered when the footer toolbar item is clicked.
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -666,7 +666,7 @@ By default, the prompt toolbar renders the built-in items such as `edit` and `co
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -703,7 +703,7 @@ By default, the response toolbar renders the built-in items like `copy`, `like`,
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -742,7 +742,7 @@ You can use the `e-aiassistview-prompttoolbarsettings` tag helper to add custom 
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -780,7 +780,7 @@ You can use the `e-aiassistview-responsetoolbarsettings` tag helper to add custo
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -818,7 +818,7 @@ You can use the `itemClicked` event on `e-aiassistview-prompttoolbarsettings` to
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -861,7 +861,7 @@ You can use the `itemClicked` event on `e-aiassistview-responsetoolbarsettings` 
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -967,7 +967,7 @@ namespace WebApplication.Pages
                 new {
                     prompt = "What is AI?",
                     response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.</div>",
-                    suggestionData = new List<string>(),
+                    suggestions = new List<string>(),
                     regeneratedResponses = regenerateResponses
                 }
             };

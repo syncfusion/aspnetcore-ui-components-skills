@@ -3,7 +3,9 @@
 ## Table of Contents
 - [Overview](#overview)
 - [Row Virtualization](#row-virtualization)
+- [DOM Virtualization](#dom-virtualization)
 - [Timeline Virtualization](#timeline-virtualization)
+- [Cross-Page Dependency Rendering](#cross-page-dependency-rendering)
 - [Limitations](#limitations)
 
 ---
@@ -40,6 +42,30 @@ Enable row-level virtualization to handle thousands of tasks efficiently. Set `e
 
 ---
 
+## DOM Virtualization
+
+Set `enableDomVirtualization="true"` (disabled by default) to keep DOM row count bounded while rendering the visible rows plus a nearby buffer. `domVirtualizationSettings.rowBuffer` defaults to `20` and controls additional rows above and below the viewport. The setting can be assigned on the client-side Gantt model:
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.DataSource"
+           enableDomVirtualization="true" height="600px" created="onGanttCreated">
+    <e-gantt-taskfields id="TaskId" name="TaskName"
+                        startDate="StartDate" duration="Duration">
+    </e-gantt-taskfields>
+</ejs-gantt>
+<script>
+    function onGanttCreated() {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        gantt.domVirtualizationSettings = { rowBuffer: 20 };
+        gantt.dataBind();
+    }
+</script>
+```
+
+DOM virtualization, row virtualization (`enableVirtualization`), and timeline virtualization (`enableTimelineVirtualization`) are separate settings. DOM virtualization does not imply lazy data loading or change the task data; choose row/timeline virtualization independently for their respective axes. Set a pixel `height` so the row viewport is defined.
+
+---
+
 ## Timeline Virtualization
 
 Enable timeline-level virtualization for data sources with a large time span. Initially renders the timeline at 3× the Gantt width; additional cells are rendered on demand during horizontal scrolling.
@@ -59,6 +85,12 @@ Set `enableTimelineVirtualization="true"`:
 ```
 
 > Both `enableVirtualization` and `enableTimelineVirtualization` can be enabled together for maximum performance on large datasets with wide timelines.
+
+---
+
+## Cross-Page Dependency Rendering
+
+With `enableVirtualization="true"`, a connector is rendered when one endpoint is in the current virtual row window; its other end routes to the view edge. The connector is omitted when both endpoints are outside the window. Keep predecessor links mapped to stable task IDs. This behavior is part of row virtualization and does not come from DOM or timeline virtualization.
 
 ---
 

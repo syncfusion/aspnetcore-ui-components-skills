@@ -3,6 +3,7 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Inactive Tasks](#inactive-tasks)
 - [Auto Scheduling](#auto-scheduling)
 - [Manual Scheduling](#manual-scheduling)
 - [Validate Manual Tasks on Linking](#validate-manual-tasks-on-linking)
@@ -30,6 +31,23 @@ Task scheduling in the Gantt Chart is controlled by the `taskMode` property. It 
 | `Auto` (default) | Dates are automatically recalculated based on predecessors, working time, holidays, and constraints |
 | `Manual` | Dates are taken directly from the data source — no automatic recalculation |
 | `Custom` | Each task has its own mode (`Auto` or `Manual`) determined by a boolean data field |
+
+---
+
+## Inactive Tasks
+
+Map a boolean task data field with `taskFields.inactiveState`. `true` marks a task inactive; `false` or an unset value leaves it active. The mapped field enables the inactive checkbox and dialog control. In ASP.NET Core, no per-component module injection is required.
+
+```cshtml
+<e-gantt-taskfields id="TaskId" name="TaskName"
+    startDate="StartDate" duration="Duration"
+    inactiveState="Inactive">
+</e-gantt-taskfields>
+```
+
+The task remains visible with its own dates and duration, but is excluded from active predecessor scheduling, parent date/work roll-up, and critical-path calculation. Links are preserved: an inactive predecessor does not schedule an active successor; an active predecessor can still schedule an inactive successor; two inactive linked tasks retain their dependency relationship.
+
+Update one task with `updateRecordByID({ TaskId: 2, Inactive: true })`, using the actual mapped ID and inactive field names. Update multiple states with `updateInActiveTaskStateByID([{ id: 2, isInActive: true }])`. The state change is undoable. Inactive state propagates through the hierarchy: deactivating a parent deactivates descendants; a parent becomes inactive when all children are inactive; activating a child reactivates its parent.
 
 ---
 

@@ -4,6 +4,7 @@
 - [Prerequisites](#prerequisites)
 - [Configure Text to Speech](#configure-text-to-speech)
 - [Configuring the Speech Settings](#configuring-the-speech-settings)
+- [Voice Mode](#voice-mode)
 
 ## Prerequisites
 
@@ -447,3 +448,7 @@ Configure the following properties in `e-aiassistview-textToSpeechSettings`:
 | `speechRate` | `number` | `1` | Speed of speech playback (range 0.1 to 2, where 1 is normal speed). |
 | `volume` | `number` | `1` | Volume level for audio playback (range 0 to 1, where 1 is maximum). |
 | `voice` | `string` | Auto-detected | Specific voice for speech synthesis (depends on browser and OS availability). |
+
+## Voice Mode
+
+For a live voice conversation that uses speech recognition and speech synthesis together, see [Voice Mode](voice-mode.md). Voice mode is enabled with the `voiceSettings` property of AI AssistView.

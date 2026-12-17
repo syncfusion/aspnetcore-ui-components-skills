@@ -5,6 +5,7 @@
 - [Label Templates](#label-templates)
 - [Enable / Disable Tooltips](#enable--disable-tooltips)
 - [Taskbar Tooltip Template](#taskbar-tooltip-template)
+- [Segment Tooltip](#segment-tooltip)
 - [Baseline Tooltip Template](#baseline-tooltip-template)
 - [Connector Line Tooltip Template](#connector-line-tooltip-template)
 - [Timeline Tooltip Template](#timeline-tooltip-template)
@@ -110,6 +111,24 @@ Override the default taskbar tooltip with a custom jsrender template using `tool
 ```
 
 > The `taskbar` attribute on `<e-gantt-tooltipsettings>` accepts a script template ID string prefixed with `#`. Use `type="text/x-jsrender"` for the script block.
+
+---
+
+## Segment Tooltip
+
+For split tasks, map `taskFields.segments` and set both `tooltipSettings.showTooltip` and `tooltipSettings.showSegmentTooltip` to `true`. `showSegmentTooltip` defaults to `false`.
+
+```cshtml
+<e-gantt-taskfields id="TaskId" name="TaskName"
+    startDate="StartDate" duration="Duration"
+    segments="Segments">
+</e-gantt-taskfields>
+<e-gantt-tooltipsettings showTooltip="true"
+    showSegmentTooltip="true">
+</e-gantt-tooltipsettings>
+```
+
+The segment data is available as `segment` in a taskbar template and as `args.data.segment` in `beforeTooltipRender`. Hovering a segment shows its segment tooltip; hovering the gap between segments shows the task-level tooltip. This feature does not create segments; the task must already have mapped segment data.
 
 ---
 

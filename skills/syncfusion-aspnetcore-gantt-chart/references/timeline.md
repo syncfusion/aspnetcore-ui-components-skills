@@ -20,6 +20,8 @@
 - [Timeline Cell Tooltip](#timeline-cell-tooltip)
 - [Show or Hide Weekends](#show-or-hide-weekends)
 - [Timeline Template](#timeline-template)
+- [S-Curve](#s-curve)
+- [Progress Line](#progress-line)
 - [Infinite Timeline Scrolling](#infinite-timeline-scrolling)
 - [Zooming with Toolbar](#zooming-with-toolbar)
 - [Zoom by External Buttons](#zoom-by-external-buttons)
@@ -467,6 +469,37 @@ Customize the HTML rendered inside timeline header cells using the `timelineTemp
 ```
 
 > The `timelineTemplate` attribute on `<ejs-gantt>` must reference the `id` of a `<script type="text/x-jsrender">` block. Use `${if(tier == 'topTier')}` / `${if(tier == 'bottomTier')}` conditionals to render different HTML for each tier row.
+
+---
+
+## S-Curve
+
+Configure `<e-gantt-scurvesettings visible="true">` and place `<e-gantt-scurvedata>` entries inside `<e-gantt-scurvedatas>`. `visible` defaults to `false` and the dataset collection defaults to empty. `field` supports `Progress` (cumulative earned progress of leaf tasks) and `Duration` (cumulative scheduled duration of leaf tasks); other field values draw no line. `color` sets the line and marker color; when omitted, theme styling is used. Datasets render in collection order, with later lines above earlier ones. The chart is a display-only SVG overlay and does not edit task data.
+
+```cshtml
+<e-gantt-scurvesettings visible="true">
+    <e-gantt-scurvedatas>
+        <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Progress" color="#4CAF50"></e-gantt-scurvedata>
+        <e-gantt-scurvedata field="@Syncfusion.EJ2.Gantt.SCurveField.Duration" color="#2196F3"></e-gantt-scurvedata>
+    </e-gantt-scurvedatas>
+</e-gantt-scurvesettings>
+```
+
+Use `tooltipSettings.sCurve` to customize the tooltip; its fields are `field`, `name`, `date`, `percentage`, and (for Duration) `value`. `loadChildOnDemand` is unsupported because the complete task set is needed to calculate the curves. S-Curves can be included in PDF export.
+
+---
+
+## Progress Line
+
+Use `<e-gantt-progressline>` with `statusDate`, `lineColor`, and `lineWidth` to show task progress relative to a project status date:
+
+```cshtml
+<e-gantt-progressline statusDate="04/07/2026"
+                      lineColor="#e3165b" lineWidth="2">
+</e-gantt-progressline>
+```
+
+The line is a chart visualization, not a schedule update. It refreshes as task progress/timeline changes and is realigned during row virtualization; timeline visualization and taskbar values remain separate.
 
 ---
 

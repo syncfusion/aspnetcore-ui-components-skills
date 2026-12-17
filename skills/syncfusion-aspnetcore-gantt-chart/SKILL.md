@@ -52,6 +52,8 @@ Use this skill when you need to:
 - Defining columns and field mapping
 - Custom column headers & header templates
 - Column templates & value accessors
+- Stacked headers: assign nested `columns` models in `created`, then call `dataBind()`; sorting/editing and other actions are configured on leaf columns
+- Aggregate columns: map `field` to aggregate, `columnName` to display, and choose `Sum`, `Average`, `Min`, `Max`, `Count`, or `Custom`; use `customAggregate`, `format`, `footerTemplate`, and group-level `showChildSummary` (`true` by default)
 - Serial number column (`enableSerialNumber`, auto-increment row numbering, behavior during sort/filter/drag-drop)
 - Checkbox column, frozen columns
 - Column reordering, resizing, spanning
@@ -61,6 +63,7 @@ Use this skill when you need to:
 📄 **Read:** [references/managing-tasks.md](references/managing-tasks.md)
 - IsPrimaryKey requirement for CRUD
 - Cell editing, dialog editing, taskbar editing
+- Task copy/paste: set `allowTaskCopyPaste`, `allowSelection`, row selection (`Row`/`Both`), and `editSettings.allowAdding`; use `selectionSettings.type="Multiple"` for multi-row copies. Keyboard shortcuts only; no cell selection, touch, or toolbar action.
 - Adding and deleting tasks
 - Indent / outdent tasks
 - Splitting and merging tasks
@@ -74,6 +77,7 @@ Use this skill when you need to:
 - Predecessor offset values and duration units
 - Allowed dependency types (`allowedDependencyTypes`, restrict FS/SS/FF/SF, validation during load and editing)
 - Dependency editing via mouse drag
+- Cross-page dependencies: with `enableVirtualization="true"`, connectors route to the virtual-view edge when one endpoint is offscreen and the other is rendered; they are omitted when both endpoints are offscreen. No separate property is required; both tasks must be scheduled and present in the Gantt data model.
 - Validation, error handling, parent dependencies
 
 ### Resources
@@ -105,6 +109,8 @@ Use this skill when you need to:
 - Timeline template
 - Infinite timeline scrolling
 - Zooming in and out
+- S-Curve: configure `<e-gantt-scurvesettings visible="true">` (`visible` defaults to `false`) with `Progress` or `Duration` datasets and optional colors. Tooltip fields are `field`, `name`, `date`, `percentage`, and `value`; `loadChildOnDemand` is unsupported, and S-Curves can be included in PDF export.
+- Progress line: configure `<e-gantt-progressline>` with `statusDate`, `lineColor`, and `lineWidth`; it visualizes progress without changing task schedules and realigns during row virtualization.
 
 ### Task Scheduling
 📄 **Read:** [references/task-scheduling.md](references/task-scheduling.md)
@@ -114,6 +120,7 @@ Use this skill when you need to:
 - Inline duration values with embedded units (e.g., "5 days", "2 weeks", "1 month")
 - Unscheduled tasks
 - Task constraints (ALAP, ASAP, FNLT, SNLT, MSO, MFO)
+- Inactive tasks: map boolean `taskFields.inactiveState`; update with `updateRecordByID` or `updateInActiveTaskStateByID`. Inactive tasks remain visible but affect predecessor scheduling, parent roll-ups, and critical-path calculations; hierarchy state propagates to descendants/parents.
 
 ### Calendar Settings
 📄 **Read:** [references/calendar-settings.md](references/calendar-settings.md)
@@ -124,6 +131,9 @@ Use this skill when you need to:
 - `hoursPerDay` configuration for duration conversion
 - Calendar interaction with scheduling, dependencies, and working time
 - Multi-shift and region-specific calendar scenarios
+- Calendar recurrence: holiday/exception `recurrence` supports `frequency`, `interval`, `daysOfWeek`, `dayOfMonth`, `weekOfMonth`, `month`, and one of `count` or `until`; `actionFailure` reports invalid rules.
+- Task calendar inheritance: map `taskFields.calendarId`; task calendars inherit unset `workWeek`, `workingTime`, `weekWorkingTime`, `holidays`, and `exceptions` through `parentId`. Fixed project holidays/exceptions do not apply to tasks assigned a task calendar.
+- Non-working-time highlighting: `highlightProjectNonWorkingTime` highlights project-calendar intervals; `highlightTaskNonWorkingTime` highlights assigned task-calendar intervals (default `false`). Highlighting is visual and does not change scheduling.
 
 ### Baseline
 📄 **Read:** [references/baseline.md](references/baseline.md)
@@ -134,6 +144,7 @@ Use this skill when you need to:
 - CSS styling of baseline bars
 - Baseline templates and dynamic customization
 - Multiple baseline rendering for comparing multiple planning phases
+- Native baseline slots: map the primary fields and `baselineStartDate1`–`5`, `baselineEndDate1`–`5`, and `baselineDuration1`–`5`. Use `setBaseline(0–5)`, `showBaseline("baselineN", visible)`, and `clearBaseline("baselineN")`.
 
 ### Selection
 📄 **Read:** [references/selection.md](references/selection.md)
@@ -176,11 +187,12 @@ Use this skill when you need to:
 - Internationalization: load CLDR files to format dates and numbers per culture
 - Enable RTL layout with `enableRtl="true"` for right-to-left languages
 
-### Export (Excel & PDF)
+### Export (Excel, PDF & ICS)
 📄 **Read:** [references/export.md](references/export.md)
 - Excel export with column and data customization
 - PDF export with themes and custom columns
 - Exporting multiple Gantt charts to a single PDF
+- ICS export: enable `allowIcsExport`, add `IcsExport` to the toolbar, and call `icsExport()` with `fileName`, `includeSummaryTasks`, `includeMilestones`, `includeUnscheduledTasks`, or `timezone`; summary tasks, milestones, and unscheduled tasks are excluded by default.
 
 ### Toolbar
 📄 **Read:** [references/toolbar.md](references/toolbar.md)
@@ -202,6 +214,7 @@ Use this skill when you need to:
 - Change the drag gripper icon via CSS overrides
 - Customize dependency connector lines with `connectorLineWidth` and `connectorLineBackground`
 - Multi-taskbar display in project view using `enableMultiTaskbar="true"`
+- Child task rollups: map `taskFields.isRollup` and set `showRollups="true"`; collapsed parents with `enableMultiTaskbar` do not display rollups.
 
 ### Taskbar Draw
 📄 **Read:** [references/taskbar-draw.md](references/taskbar-draw.md)
@@ -218,6 +231,7 @@ Use this skill when you need to:
 - Left/right/inside label templates on taskbars
 - Taskbar tooltip customization via `tooltipSettings`
 - Connector line and baseline tooltips
+- Segment tooltips: map `taskFields.segments` and enable `tooltipSettings.showTooltip` plus `showSegmentTooltip` (default `false`). The segment is available as `segment` in taskbar templates and `args.data.segment` in `beforeTooltipRender`; gaps show the task tooltip.
 
 ### Event Markers
 📄 **Read:** [references/event-markers.md](references/event-markers.md)
@@ -260,6 +274,7 @@ Use this skill when you need to:
 - Enable row virtualization with `enableVirtualization="true"`
 - Enable timeline virtualization with `enableTimelineVirtualization="true"`
 - Performance characteristics and known limitations
+- DOM virtualization: enable `enableDomVirtualization` (default `false`); `domVirtualizationSettings.rowBuffer` defaults to `20`. This is distinct from row virtualization (`enableVirtualization`) and timeline virtualization (`enableTimelineVirtualization`).
 
 ### Loading Animation
 📄 **Read:** [references/loading-animation.md](references/loading-animation.md)

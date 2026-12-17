@@ -1,5 +1,5 @@
 ﻿````markdown
-# Export (Excel, CSV & PDF) — Syncfusion ASP.NET Core Gantt Chart
+# Export (Excel, CSV, PDF & ICS) — Syncfusion ASP.NET Core Gantt Chart
 
 ## Table of Contents
 
@@ -34,6 +34,9 @@
 - [PDF Header and Footer](#pdf-header-and-footer)
 - [Blob Export](#blob-export)
 - [Export Multiple Gantt Charts to Single PDF](#export-multiple-gantt-charts-to-single-pdf)
+
+### ICS Export
+- [ICS Export](#ics-export)
 
 ### Programmatic Export
 - [Programmatic Export](#programmatic-export)
@@ -1105,6 +1108,39 @@ ganttObj.pdfExport({
 | `excelExportComplete` | After Excel/CSV export finishes — restore column visibility |
 | `beforePdfExport` | Before PDF export begins — modify properties or column visibility |
 | `pdfExportComplete` | After PDF export finishes — access `e.blobData` for blob export |
+
+---
+
+## ICS Export
+
+Enable `allowIcsExport="true"`, add `IcsExport` to the toolbar, and call `icsExport()` from `toolbarClick`. No module injection is needed in ASP.NET Core.
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.DataSource"
+           allowIcsExport="true"
+           toolbar="@(new List<string> { "IcsExport" })"
+           toolbarClick="toolbarClick">
+    <e-gantt-taskfields id="TaskId" name="TaskName"
+                        startDate="StartDate" duration="Duration">
+    </e-gantt-taskfields>
+</ejs-gantt>
+<script>
+    function toolbarClick(args) {
+        var gantt = document.getElementById('Gantt').ej2_instances[0];
+        if (args.item.id === 'Gantt_icsexport') {
+            gantt.icsExport({
+                fileName: 'project-schedule.ics',
+                includeSummaryTasks: false,
+                includeMilestones: false,
+                includeUnscheduledTasks: false,
+                timezone: 'UTC'
+            });
+        }
+    }
+</script>
+```
+
+The `icsExport` options are `fileName`, `includeSummaryTasks`, `includeMilestones`, `includeUnscheduledTasks`, and `timezone`. Summary tasks, milestones, and unscheduled tasks are excluded by default; set their inclusion flags to `true` when required. Use a timezone consistent with the schedule's date interpretation to avoid unexpected calendar times.
 ````
 ument.getElementById('Gantt').ej2_instances[0];
 

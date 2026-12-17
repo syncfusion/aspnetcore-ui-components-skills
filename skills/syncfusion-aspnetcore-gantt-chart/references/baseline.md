@@ -18,7 +18,8 @@ publishingplatform: aspnet-core
 - [Baseline Milestones](#baseline-milestones)
 - [Customizing Baseline Appearance](#customizing-baseline-appearance)
 - [Baseline Templates](#baseline-templates)
-- [Multiple Baseline Rendering](#multiple-baseline-rendering)
+- [Multiple Baselines](#multiple-baselines)
+- [Custom Multiple Baseline Rendering](#custom-multiple-baseline-rendering)
 
 ## Overview
 
@@ -178,6 +179,42 @@ Use the `baselineColor` property to set the color of baseline bars:
 
 Alternative colors: `blue`, `green`, `orange`, `#FF5733`, `rgb(255, 87, 51)`, etc.
 
+## Multiple Baselines
+
+In addition to the primary baseline, map up to five additional slots:
+
+- `baselineStartDate1`–`baselineStartDate5`
+- `baselineEndDate1`–`baselineEndDate5`
+- `baselineDuration1`–`baselineDuration5`
+
+Set `renderBaseline="true"` to render baselines. `setBaseline(index)` captures the current task schedule in index `0` (primary) through `5` (additional). Use `showBaseline(name, visible)` with a name from `baseline0` to `baseline5` to toggle one slot, and `clearBaseline(name)` to clear its data. A baseline milestone needs its corresponding mapped duration set to `0`.
+
+Map each slot to its own data fields in the Razor view. Add matching properties to the task model and populate them in the data source:
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.dataSource" height="450px"
+           renderBaseline="true">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
+                        duration="Duration" progress="Progress"
+                        baselineStartDate="BaselineStartDate"
+                        baselineEndDate="BaselineEndDate"
+                        baselineDuration="BaselineDuration"
+                        baselineStartDate1="BaselineStartDate1"
+                        baselineEndDate1="BaselineEndDate1"
+                        baselineDuration1="BaselineDuration1"
+                        baselineStartDate2="BaselineStartDate2"
+                        baselineEndDate2="BaselineEndDate2"
+                        baselineDuration2="BaselineDuration2">
+    </e-gantt-taskfields>
+</ejs-gantt>
+```
+
+`setBaseline`, `showBaseline`, and `clearBaseline` are client-side methods; invoke them from application JavaScript when runtime baseline capture or visibility changes are needed.
+
+Use `baselineTemplate` for custom bar markup; native slots do not require a custom template. Keep the six slots' field mappings distinct so changing or clearing one does not overwrite another.
+
+---
+
 ## Baseline Milestones
 
 To display a baseline milestone (zero-duration baseline), explicitly set `baselineDuration` to `0`:
@@ -273,9 +310,9 @@ Create a more sophisticated baseline template with visual indicators:
 </script>
 ```
 
-## Multiple Baseline Rendering
+## Custom Multiple Baseline Rendering
 
-By default, the Gantt component supports a single baseline per task. However, using the `baselineTemplate`, you can extend this behavior to render multiple baselines by maintaining additional baseline data within a custom field in your data source.
+For additional application-defined visuals beyond the six native baseline slots, a `baselineTemplate` can render data stored in a custom task field. This is a custom template approach, separate from the native multiple-baseline field mappings described above.
 
 This enables rich visualization scenarios such as:
 

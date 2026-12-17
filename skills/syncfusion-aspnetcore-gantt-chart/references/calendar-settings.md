@@ -4,9 +4,12 @@
 - [Overview](#overview)
 - [Project Calendar](#project-calendar)
 - [Task Calendars](#task-calendars)
+- [Task Calendar Inheritance](#task-calendar-inheritance)
 - [Working Time Configuration](#working-time-configuration)
 - [Holiday Configuration](#holiday-configuration)
 - [Calendar Exceptions](#calendar-exceptions)
+- [Recurring Holidays and Exceptions](#recurring-holidays-and-exceptions)
+- [Highlight Non-Working Time](#highlight-non-working-time)
 - [Task Calendar Assignment](#task-calendar-assignment)
 - [Hours Per Day Configuration](#hours-per-day-configuration)
 - [Calendar Behavior and Scheduling Impact](#calendar-behavior-and-scheduling-impact)
@@ -191,6 +194,162 @@ var data = new List<GanttData>
                     calendarId="CalendarId" child="SubTasks">
 </e-gantt-taskfields>
 ```
+
+---
+
+## Task Calendar Inheritance
+
+Assign a task calendar with `taskFields.calendarId`. A task calendar can inherit from another task calendar using its `parentId`; the selected calendar's own value takes precedence, then the nearest parent value is used. Inheritance applies to `workWeek`, `workingTime`, `weekWorkingTime`, `holidays`, and `exceptions`.
+
+The project calendar is not a parent task calendar. Project fixed holidays and exceptions are not copied to tasks assigned a task calendar; project working time can supply a fallback when a task calendar chain does not define working hours. Missing parent references and cycles are ignored.
+
+```cshtml
+<ejs-gantt id="Gantt"
+           dataSource="@Model.GanttDataSourceCollection"
+           height="450px"
+           projectStartDate="04/01/2026"
+           projectEndDate="06/30/2026">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
+                        duration="Duration" calendarId="CalendarId">
+    </e-gantt-taskfields>
+    <e-gantt-calendarsettings>
+        <e-gantt-projectcalendar workingTime="@(new List<object>
+        {
+            new { from = 8, to = 17 }
+        })">
+        </e-gantt-projectcalendar>
+        <e-gantt-taskcalendars>
+            <e-gantt-taskcalendar calendarId="regional"
+                                  workWeek="@(new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" })"
+                                  workingTime="@(new List<object>
+                                  {
+                                      new { from = 9, to = 12 },
+                                      new { from = 13, to = 17 }
+                                  })"
+                                  holidays="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 10),
+                                          to = new DateTime(2026, 4, 10),
+                                          label = "Regional closure"
+                                      }
+                                  })">
+            </e-gantt-taskcalendar>
+            <e-gantt-taskcalendar calendarId="fieldTeam"
+                                  parentId="regional"
+                                  exceptions="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 17),
+                                          to = new DateTime(2026, 4, 17),
+                                          label = "Adjusted working day",
+                                          exceptionWorkingTime = new[]
+                                          {
+                                              new { from = 9, to = 12 },
+                                              new { from = 13, to = 18 }
+                                          }
+                                      }
+                                  })">
+            </e-gantt-taskcalendar>
+        </e-gantt-taskcalendars>
+    </e-gantt-calendarsettings>
+</ejs-gantt>
+```
+
+In this example, tasks assigned to `fieldTeam` inherit the regional work week, working time, and holiday. The child calendar also defines its own date-specific exception. Set a task's `CalendarId` to `fieldTeam` to use the child calendar.
+
+---
+
+## Recurring Holidays and Exceptions
+
+Set `recurrence` on a holiday or calendar exception. Supported properties:
+
+| Property | Behavior |
+|---|---|
+| `frequency` | `daily`, `weekly`, `monthly`, or `yearly` |
+| `interval` | Positive integer frequency step; defaults to `1` |
+| `daysOfWeek` | Unique weekday names for weekly or ordinal patterns |
+| `dayOfMonth` | Day `1`–`31` or `"last"` for monthly/yearly patterns |
+| `weekOfMonth` | Ordinal `1`–`4` or `"last"` with one weekday |
+| `month` | Month `1`–`12` for yearly patterns |
+| `count` / `until` | Inclusive occurrence limit; specify one, not both |
+
+The recurrence anchor is the rule's `from` date and the source span is `from`–`to` (inclusive); if `to` is omitted, only the anchor date repeats. Patterns must match the anchor. Missing monthly dates (such as day 31) and non-leap-year February 29 occurrences are skipped and do not consume `count`. Expansion is bounded to 100 years beyond the scheduling evaluation window. Invalid recurrence data is reported through `actionFailure`; invalid recurrence on initial load falls back to the fixed date rule when its dates are valid. Invalid updates retain the previous calendar configuration.
+
+```cshtml
+<ejs-gantt id="Gantt"
+           dataSource="@Model.GanttDataSourceCollection"
+           height="450px"
+           projectStartDate="04/01/2026"
+           projectEndDate="06/30/2026">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
+                        duration="Duration" calendarId="CalendarId">
+    </e-gantt-taskfields>
+    <e-gantt-calendarsettings>
+        <e-gantt-projectcalendar workingTime="@(new List<object>
+        {
+            new { from = 8, to = 17 }
+        })">
+        </e-gantt-projectcalendar>
+        <e-gantt-taskcalendars>
+            <e-gantt-taskcalendar calendarId="regional"
+                                  workWeek="@(new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" })"
+                                  workingTime="@(new List<object>
+                                  {
+                                      new { from = 9, to = 12 },
+                                      new { from = 13, to = 17 }
+                                  })"
+                                  holidays="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 10),
+                                          to = new DateTime(2026, 4, 10),
+                                          label = "Regional closure",
+                                          recurrence = new
+                                          {
+                                              frequency = "monthly",
+                                              interval = 1,
+                                              dayOfMonth = 10,
+                                              count = 3
+                                          }
+                                      }
+                                  })"
+                                  exceptions="@(new List<object>
+                                  {
+                                      new
+                                      {
+                                          from = new DateTime(2026, 4, 17),
+                                          to = new DateTime(2026, 4, 17),
+                                          label = "Partial working day",
+                                          exceptionWorkingTime = new[]
+                                          {
+                                              new { from = 9, to = 12 }
+                                          },
+                                          recurrence = new
+                                          {
+                                              frequency = "monthly",
+                                              interval = 1,
+                                              dayOfMonth = 17,
+                                              until = new DateTime(2026, 6, 17)
+                                          }
+                                      }
+                                  })">
+            </e-gantt-taskcalendar>
+        </e-gantt-taskcalendars>
+    </e-gantt-calendarsettings>
+</ejs-gantt>
+```
+
+Set a task's `CalendarId` to `regional` to apply the recurring holiday and exception from this calendar.
+
+---
+
+## Highlight Non-Working Time
+
+Set `highlightProjectNonWorkingTime="true"` to highlight non-working intervals defined by the project calendar. Set `highlightTaskNonWorkingTime="true"` to highlight intervals from task calendars assigned through `taskFields.calendarId`; task-level highlighting defaults to `false`. These are timeline visualizations and do not change calendar scheduling calculations.
 
 ---
 

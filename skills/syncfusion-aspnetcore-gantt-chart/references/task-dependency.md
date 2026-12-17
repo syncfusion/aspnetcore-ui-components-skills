@@ -4,6 +4,7 @@
 - [Overview](#overview)
 - [Task Relationship Types](#task-relationship-types)
 - [Define Task Relationship](#define-task-relationship)
+- [Cross-Page Dependency Rendering](#cross-page-dependency-rendering)
 - [Parent Dependencies](#parent-dependencies)
 - [Allowed Dependency Types](#allowed-dependency-types)
 - [Predecessor Offset with Duration Units](#predecessor-offset-with-duration-units)
@@ -80,6 +81,24 @@ new GanttTask { TaskId = 7, TaskName = "List materials",         StartDate = new
     <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
                         endDate="EndDate" duration="Duration" progress="Progress"
                         dependency="Predecessor" child="SubTasks">
+    </e-gantt-taskfields>
+</ejs-gantt>
+```
+
+---
+
+## Cross-Page Dependency Rendering
+
+With `enableVirtualization="true"`, a connector is rendered when at least one endpoint is in the current virtual row window. If the other endpoint is outside that window, the connector is routed to the view edge; when both endpoints are outside, it is omitted until one enters the window. Both endpoint tasks must be scheduled and present in the Gantt data model; remote paging that omits an endpoint cannot supply its connector.
+
+No separate cross-page option is required. Map the stable task-ID-based predecessor field with `taskFields.dependency`; do not store page-relative row indexes. This behavior is tied to row virtualization, not `enableTimelineVirtualization` or `enableDomVirtualization`. Without row virtualization, both endpoint rows must be in the expanded view for the connector to render.
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.DataSource"
+           enableVirtualization="true" height="600px">
+    <e-gantt-taskfields id="TaskId" name="TaskName"
+                        startDate="StartDate" duration="Duration"
+                        dependency="Predecessor">
     </e-gantt-taskfields>
 </ejs-gantt>
 ```

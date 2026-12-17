@@ -7,6 +7,7 @@
 - [Change Gripper Icon](#change-gripper-icon)
 - [Connector Lines](#connector-lines)
 - [Multi-Taskbar in Project View](#multi-taskbar-in-project-view)
+- [Rollup Tasks](#rollup-tasks)
 
 ---
 
@@ -198,3 +199,20 @@ When a parent row is collapsed, display multiple child taskbars inside the paren
 ```
 
 > `enableMultiTaskbar` is only applicable in **project view** (hierarchical data). In resource view, multi-taskbar is the default behavior.
+
+---
+
+## Rollup Tasks
+
+Map `taskFields.isRollup` to a boolean task field and set `showRollups="true"` to draw selected child schedules on their parent taskbar:
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.DataSource" showRollups="true">
+    <e-gantt-taskfields id="TaskId" name="TaskName"
+        startDate="StartDate" duration="Duration"
+        isRollup="IsRollup" child="SubTasks">
+    </e-gantt-taskfields>
+</ejs-gantt>
+```
+
+Only children whose mapped `IsRollup` value is `true` appear as rollups. A rollup mirrors its child task's schedule; it is not a separate editable task. When `enableMultiTaskbar` is used and the parent row is collapsed, rollups are not displayed; expand the parent to see them.

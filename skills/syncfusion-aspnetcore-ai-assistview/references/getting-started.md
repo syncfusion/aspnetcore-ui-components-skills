@@ -1,8 +1,7 @@
 # Getting Started with ASP.NET Core AI AssistView
 
 ## Table of Contents
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
+- [Install NuGet Package](#install-nuget-package)
 - [TagHelper Registration](#taghelper-registration)
 - [Stylesheet and Script Resources](#stylesheet-and-script-resources)
 - [Script Manager Registration](#script-manager-registration)
@@ -72,12 +71,16 @@ You can use the `promptSuggestions` property to add prompt suggestions and the `
 @using System.Text.Json;
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new StarterPrompt { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
 
     var prompts = new[]
     {
-        new { prompt = "How do I prioritize my tasks?", response = "Prioritize tasks by urgency and impact: tackle high-impact tasks first, delegate when possible, and break large tasks into smaller steps. For more assistance, feel free to ask—I'm here to help!", suggestionData = new List<string> { } },
-        new { prompt = "How can I improve my time management skills?", response = "To improve time management skills, try setting clear goals, using a planner or digital tools, prioritizing tasks, breaking tasks into smaller steps, and minimizing distractions. Regularly review and adjust your approach for better efficiency.", suggestionData = new List<string>  { } }
+        new { prompt = "How do I prioritize my tasks?", response = "Prioritize tasks by urgency and impact: tackle high-impact tasks first, delegate when possible, and break large tasks into smaller steps. For more assistance, feel free to ask—I'm here to help!", suggestions = new List<string> { } },
+        new { prompt = "How can I improve my time management skills?", response = "To improve time management skills, try setting clear goals, using a planner or digital tools, prioritizing tasks, breaking tasks into smaller steps, and minimizing distractions. Regularly review and adjust your approach for better efficiency.", suggestions = new List<string>  { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(prompts);

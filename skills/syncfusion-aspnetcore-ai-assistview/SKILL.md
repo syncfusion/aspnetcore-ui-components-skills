@@ -1,6 +1,6 @@
 ---
 name: syncfusion-aspnetcore-ai-assistview
-description: Implement the Syncfusion ASP.NET Core AI AssistView control for interactive AI-powered assistance interfaces. Use this skill when implementing AI assistants, prompt suggestions, mentions in the prompt editor, custom views, file attachments, markdown responses, customizable templates, regenerable responses, thinking capabilities (chain-of-thoughts), generative UI blocks, Text-to-Speech conversion, Speech-to-Text voice input, telemetry tracking, or customizing advanced AI conversation UI in ASP.NET Core applications.
+description: Implement the Syncfusion ASP.NET Core AI AssistView control for interactive AI-powered assistance interfaces. Use this skill when implementing AI assistants, prompt suggestions, connectors and skills in the prompt editor, custom views, file attachments, markdown responses, customizable templates, regenerable responses, reasoning display (chain of thought, `showReasoning`), generative UI interfaces (`generativeUi`, `uiTemplates`), Text-to-Speech conversion, Speech-to-Text voice input, response metrics, or customizing advanced AI conversation UI in ASP.NET Core applications. Also covers human-in-the-loop approval, permission modes (Manual, Auto, Bypass), tool activity and multi-agent activity, agent, plan and ask modes, plans and checkpoints, conversation history and multiple-chat split view, sources and citations, quote reply, prompt history recall, answer feedback, smart auto-scroll, math equations (KaTeX), Mermaid diagrams, Model Context Protocol (MCP) connectors, model picker, file preview, budgets and usage, voice mode.
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -18,10 +18,13 @@ The Syncfusion AI AssistView is a comprehensive component for building AI-powere
 - Event-driven architecture for real-time interaction
 - Toolbar customization for both header and footer areas
 - Icon customization for prompts and responses
+- Agent controls for approvals, tool calls, modes, plans and checkpoints
+- Conversation history, multiple-chat split view and conversation branching
+- Rich responses with sources, citations, math (KaTeX) and Mermaid diagrams
 
 ## Key Features
 
-- **Prompt Suggestions**: Guide users with predefined suggestions
+- **Prompt Suggestions**: Guide users with `StarterPrompt` suggestions (`label` for the chip, `prompt` for the text sent)
 - **Markdown Support**: Render formatted content with built-in markdown converter
 - **Custom Templates**: Customize banners, prompts, responses, and suggestions
 - **File Attachments**: Enable users to attach files with the prompt
@@ -34,12 +37,24 @@ The Syncfusion AI AssistView is a comprehensive component for building AI-powere
 - **Event Driven**: Full event lifecycle for complete control
 - **Methods**: Dynamic prompt execution and response management
 - **Regenerate Responses**: Request alternative AI responses for existing prompts without resubmission
-- **Thinking Capabilities**: Visualize AI reasoning stages and workflow through chain-of-thoughts blocks
-- **Generative UI**: Render dynamic interactive tools and UI elements within AI responses
+- **Reasoning**: Show the model's reasoning summary above answers with `showReasoning`, `reasoning` and `reasoningEffort`
+- **Generative UI**: Render model-generated cards, forms and buttons with `generativeUi` and `uiTemplates`
 - **Text-to-Speech**: Convert AI responses into spoken audio with customizable voice settings
 - **Speech-to-Text**: Convert spoken words into text using the device's microphone for voice-based prompt input
-- **Telemetry**: Track AI interaction metrics (duration, tool calls, model info, token usage) and surface a built-in telemetry button in each response toolbar with a hover tooltip report
-- **Mentions**: Configure mention characters in the prompt editor with a suggestion popup driven by a configurable data source, field mappings, filtering, popup dimensions, and templates
+- **Response Metrics**: Show the duration of each answer and its token usage in a response details dialog with `showResponseMetrics`
+- **Connectors and Skills**: Select connectors with `@` and skills with `/` in the prompt input, with `connectors`, `skills` and `mentionSelect`
+- **Human-in-the-Loop Approval**: Permission mode button (`Manual`, `Auto`, `Bypass`), tool approval, tool argument editing and clarifying questions
+- **Tool Activity and Multi-Agent Activity**: Show tool call cards (`showToolCalls`), agent badges (`agents`, `subAgents`) and agent handoffs
+- **Agent, Plan and Ask Modes**: Mode button with `Agent`, `Ask` and `Plan` modes and custom agents, plan progress and plan events
+- **Plans, Checkpoints and Tool Controls**: Agent plans (`planning`), checkpoints with Restore, and diff review with Accept and Reject
+- **Conversation History and Split View**: History panel, conversation methods and events, storage (`conversationStorage`, `persistenceAdapter`), branching and split panes
+- **Sources and Citations**: `[n]` citation chips, `showCitations`, and link confirmation (`confirmExternalLinks`, `trustedLinkDomains`)
+- **Quote Reply, Prompt History and Feedback**: Quote selected text with `setQuotedText`, Up and Down prompt recall, and like or dislike answer feedback (`enableFeedback`)
+- **Smart Auto-Scroll**: Follows streaming responses and pauses when the user scrolls up, with `enableScrollToBottom` and `scrollToBottom()`
+- **Math and Mermaid Rendering**: LaTeX math through KaTeX and Mermaid diagrams, loaded with `libraryLoaders`
+- **Model Context Protocol (MCP)**: Connect the control to an MCP backend and `@filename` context, and remote MCP servers with `mcpServers`
+- **Model, Connectors and Skills**: Model picker (`models`, `selectedModel`), context window, connectors, skills, composer tools and custom connectors
+- **File Preview, Budgets and Voice Mode**: File cards and preview types, token and cost budgets (`budgetSettings`), and live voice conversation (`voiceSettings`)
 
 ## Navigation Guide
 
@@ -116,24 +131,122 @@ The Syncfusion AI AssistView is a comprehensive component for building AI-powere
 - Custom attachment templates (attachmentTemplate)
 - Pre-loading attached files in prompts (`PromptModel.attachedFiles`)
 
+### Agent Controls
+
+#### Human-in-the-Loop Approval
+📄 **Read:** [references/human-in-the-loop-approval.md](references/human-in-the-loop-approval.md)
+- Permission mode button with `Manual`, `Auto` and `Bypass` (`enablePermissionMode`)
+- Tool approval (`toolApproval` event) and tool argument editing (`allowToolArgumentEditing`)
+- Clarifying questions with `askUser` and the `questionAnswered` event
+
+#### Tool Activity Display
+📄 **Read:** [references/tool-activity-display.md](references/tool-activity-display.md)
+- Showing tool calls as cards (`showToolCalls`)
+- Showing the reasoning summary with `showReasoning`
+
+#### Multi-Agent Activity
+📄 **Read:** [references/multi-agent-activity.md](references/multi-agent-activity.md)
+- Agent badges and names with the `agents` property
+- Delegation to sub-agents with `subAgents`
+- Handoffs with `responseWriter` (`setResponseAgent`, `handoffTo`) and the `agentActivity` event
+
+#### Agent, Plan and Ask Modes
+📄 **Read:** [references/agent-plan-ask-modes.md](references/agent-plan-ask-modes.md)
+- Mode button with `agentModeSettings.enable` and `selectedMode` (`Agent`, `Ask`, `Plan`)
+- Custom agents with `agentModeSettings.customAgents`
+- The `agentModeChange` event
+
+#### Plans, Checkpoints and Tool-Call Controls
+📄 **Read:** [references/plans-checkpoints-tool-controls.md](references/plans-checkpoints-tool-controls.md)
+- Agent plans with `planning` and plan progress with `showPlanProgress`
+- Checkpoints with `showCheckpoints`, `restoreCheckpoint()` and the `checkpointRestore` event
+- Diff review with the `diffDecision` event
+
+#### Auto and Bypass Modes
+📄 **Read:** [references/auto-bypass-modes.md](references/auto-bypass-modes.md)
+- Permission modes and what each one runs without asking
+- Enabling the mode button with `enablePermissionMode`
+
+### Conversations and Interactions
+
+#### Conversation History
+📄 **Read:** [references/conversation-history.md](references/conversation-history.md)
+- History panel with `showConversationHistory`, `conversationHistory` and `activeConversationId`
+- Conversation methods (`createConversation`, `selectConversation`, `deleteConversation`, `deleteAllConversations`)
+- Storage with `conversationStorage` (`Memory`, `LocalStorage`, `Auto`) and `persistenceAdapter`
+- Branching with `forkConversation`, `getBranches` and `openBranchList`
+
+#### Multiple-Chat Split View
+📄 **Read:** [references/split-view.md](references/split-view.md)
+- Opening conversations side by side from the history panel
+- Pane limit and the `viewChange` event
+
+#### Sources and Citations
+📄 **Read:** [references/sources-and-citations.md](references/sources-and-citations.md)
+- Sources in `addPromptResponse` and `[n]` citation markers
+- `showCitations` and link confirmation (`confirmExternalLinks`, `trustedLinkDomains`)
+
+#### Quote Selected Text
+📄 **Read:** [references/quote-selected-text.md](references/quote-selected-text.md)
+- Quoting selected text and the `setQuotedText` method
+- The `quote` field of the `promptRequest` arguments
+
+#### Prompt History Recall
+📄 **Read:** [references/prompt-history-recall.md](references/prompt-history-recall.md)
+- Up and Down keys recall earlier prompts of the conversation
+
+#### Answer Feedback
+📄 **Read:** [references/answer-feedback.md](references/answer-feedback.md)
+- Like and dislike buttons with `enableFeedback`
+- The `responseFeedback` event and stored feedback fields
+
+#### Smart Auto-Scroll
+📄 **Read:** [references/smart-auto-scroll.md](references/smart-auto-scroll.md)
+- Following streaming responses and pausing when the user scrolls up
+- `enableScrollToBottom` and `scrollToBottom()`
+
+### Models, Connectors and Usage
+
+#### Agent and Model Settings
+📄 **Read:** [references/agent-and-model-settings.md](references/agent-and-model-settings.md)
+- Model picker with `models` and `selectedModel`
+- Context window indicator with `contextWindowSettings`
+- Model capabilities (`reasoningEffort`, `showReasoning`, `webSearch`, `maxTokens`, `maxToolRounds`, `topK`)
+
+#### Connectors and Skills
+📄 **Read:** [references/connectors-and-skills.md](references/connectors-and-skills.md)
+- Connectors, skills and composer tools with `@` and `/` selection
+- Remote MCP servers (`mcpServers`) and custom connectors (`allowCustomConnectors`)
+
+#### File Preview
+📄 **Read:** [references/file-preview.md](references/file-preview.md)
+- File cards and preview types
+- Adding a generated file with `addResponseFile`
+
+#### Budgets and Usage
+📄 **Read:** [references/budgets-and-usage.md](references/budgets-and-usage.md)
+- Token and cost limits with `budgetSettings` and the `budgetExceeded` event
+- Conversation usage with `getConversationUsage()` and response metrics with `showResponseMetrics`
+
+#### AI Service Integrations
+📄 **Read:** [references/ai-service-integrations.md](references/ai-service-integrations.md)
+- Azure OpenAI, Gemini AI, LiteLLM and Ollama setup for the `promptRequest` event
+- Prerequisites, packages and troubleshooting for each service
+
 ### Advanced Response Features
 
-#### Thinking Capabilities
+#### Chain of Thought and Reasoning
 📄 **Read:** [references/chain-of-thoughts.md](references/chain-of-thoughts.md)
-- Visualizing AI reasoning stages (*thinking blocks*, *stages*, *status updates*)
-- Configuring thinking blocks with *blockType*, *title*, *content*, and *collapsed* state
-- Adding stages with completion status (`completed`, `inprogress`, `failed`)
-- Inline context items in stages with clickable badges
-- `editableContextClicked` event for custom context actions
-- Block template and item template customization
+- Showing the model's reasoning summary above each answer (`showReasoning`)
+- Asking reasoning models to think with `reasoning` (`true` or a token budget) and `reasoningEffort`
+- Passing reasoning to `addPromptResponse` with `details.reasoning` and `details.reasoningDurationMs`
 
 #### Generative UI
 📄 **Read:** [references/generative-ui.md](references/generative-ui.md)
-- Registering custom tools with `registerToolUI` method
-- Tool templates and handlers for dynamic UI rendering
-- Adding tools to prompt responses via `blocks` property
-- Configuring AI service system prompts for generative responses
-- Tool blocks with *toolName* and *props* for interactive components
+- Letting the model show cards, forms and buttons with `generativeUi`
+- Rendering your own interface types with `uiTemplates` and the `UiSpec` shape
+- Blocking interfaces and button actions (`data-assist-action="ui-action"`)
+- Configuring AI service prompts for generative responses
 
 #### Text-to-Speech
 📄 **Read:** [references/text-to-speech.md](references/text-to-speech.md)
@@ -151,27 +264,31 @@ The Syncfusion AI AssistView is a comprehensive component for building AI-powere
 - Handling speech events (*onStart*, *onStop*, *transcriptChanged*, *onError*)
 - Real-time transcription with interim results support
 
-#### Telemetry
-📄 **Read:** [references/telemetry.md](references/telemetry.md)
-- Enabling telemetry with `e-aiassistview-telemetrysettings` tag helper
-- Built-in telemetry button in the response toolbar showing the response duration
-- Hover tooltip displaying the telemetry report for each response
-- Configuring captured metrics with the `metrics` property (`status`, `duration`, `toolCalls`, `streamingChunks`, `model`, `inputTokens`, `outputTokens`, `totalTokens`, `reasoningTokens`, `cachedInputTokens`)
-- Customizing reports with the `beforeReport` callback (modify, add custom attributes, or suppress)
-- Passing `TelemetryData` to `addPromptResponse` to merge model and token usage details
-- Adding domain-specific custom attributes via `customAttributes` on `TelemetryData`
-- Turn tracking, button state, tooltip display, duration formatting, total-token computation, and regenerate flow behavior
+#### Response Metrics
+📄 **Read:** [references/response-metrics.md](references/response-metrics.md)
+- Showing the duration button and response details dialog with `showResponseMetrics` (default `true`)
+- Passing `usage` and `timing` in the `details` argument of `addPromptResponse`
+- Default behavior, edge cases and best practices for answer metrics
 
-#### Mentions
-📄 **Read:** [references/mentions.md](references/mentions.md)
-- Enabling mentions in the prompt editor using the `mentions` property (array of mention settings)
-- Mention trigger character with `mentionChar` (e.g., `@`, `/`) and `showMentionChar` toggle for selected mentions
-- Data source configuration with `dataSource` (local collection or `DataManager` for remote data)
-- Field mappings via `fields` for display text and unique value
-- Filtering suggestions with `query`, `filterType` (`Contains`, `StartsWith`, `EndsWith`), and `highlight` properties
-- Popup dimensions using `popupWidth` and `popupHeight`
-- Customization with `displayTemplate`, `itemTemplate`, and `noRecordsTemplate`
-- Handling selection via the `mentionSelect` event with `args.itemData`
+#### Math Equations
+📄 **Read:** [references/math-equations.md](references/math-equations.md)
+- LaTeX math with `\(...\)`, `$...$`, `$$` and `\[ \]` delimiters
+- Loading KaTeX with `libraryLoaders.katex`
+
+#### Mermaid Diagrams
+📄 **Read:** [references/mermaid-diagrams.md](references/mermaid-diagrams.md)
+- Fenced `mermaid` blocks rendered as diagram cards
+- Loading Mermaid with `libraryLoaders.mermaid`
+
+#### Model Context Protocol (MCP)
+📄 **Read:** [references/mcp-integration.md](references/mcp-integration.md)
+- Connecting the control to an MCP backend and `@filename` references
+- Prerequisites, server setup, troubleshooting
+
+#### Voice Mode
+📄 **Read:** [references/voice-mode.md](references/voice-mode.md)
+- Live voice conversation with `voiceSettings.enable`
+- Starting and stopping with `startVoiceMode()` and `stopVoiceMode()`, and the `voiceModeChange` event
 
 ## Quick Start
 
@@ -203,7 +320,11 @@ The Syncfusion AI AssistView is a comprehensive component for building AI-powere
 @using Syncfusion.EJ2.InteractiveChat;
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new StarterPrompt { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">

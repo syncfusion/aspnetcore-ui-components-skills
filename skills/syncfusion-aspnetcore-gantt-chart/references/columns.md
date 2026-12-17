@@ -2,6 +2,8 @@
 
 ## Table of Contents
 - [Defining Columns](#defining-columns)
+- [Stacked Headers](#stacked-headers)
+- [Aggregate Columns](#aggregate-columns)
 - [Column Properties Reference](#column-properties-reference)
 - [Custom Column Header](#custom-column-header)
 - [Column Template](#column-template)
@@ -37,6 +39,66 @@ Use `<e-gantt-columns>` to explicitly define which columns appear in the TreeGri
     </e-gantt-columns>
 </ejs-gantt>
 ```
+
+---
+
+## Stacked Headers
+
+Group leaf columns under a parent header with `<e-ganttcolumn-stackedcolumns>` and child `<e-ganttcolumn-stackedcolumn>` Tag Helpers:
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.dataSource" height="450px">
+    <e-gantt-taskfields id="TaskId" name="TaskName" startDate="StartDate"
+                        duration="Duration" progress="Progress">
+    </e-gantt-taskfields>
+    <e-gantt-columns>
+        <e-gantt-column field="TaskId" headerText="Task ID" width="90"></e-gantt-column>
+        <e-gantt-column headerText="Task Information" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn field="TaskName" headerText="Task Name" width="200"></e-ganttcolumn-stackedcolumn>
+                <e-ganttcolumn-stackedcolumn field="Progress" headerText="Progress" width="120"></e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+        <e-gantt-column headerText="Schedule" textAlign="Center">
+            <e-ganttcolumn-stackedcolumns>
+                <e-ganttcolumn-stackedcolumn field="StartDate" headerText="Start Date" width="130"></e-ganttcolumn-stackedcolumn>
+                <e-ganttcolumn-stackedcolumn field="Duration" headerText="Duration" width="110"></e-ganttcolumn-stackedcolumn>
+            </e-ganttcolumn-stackedcolumns>
+        </e-gantt-column>
+    </e-gantt-columns>
+</ejs-gantt>
+```
+
+Parent headers group TreeGrid columns; they are not task fields and do not affect timeline tiers or task scheduling. Configure sorting, filtering, editing, and other column actions on the leaf columns.
+
+---
+
+## Aggregate Columns
+
+Use `<e-gantt-aggregates>`, `<e-gantt-aggregate>`, and `<e-gantt-aggregate-column>` to display summaries for task data. ASP.NET Core applications configure the feature through Tag Helpers and the package script; do not inject an individual module.
+
+| API | Purpose |
+|---|---|
+| `field` | Data field to aggregate |
+| `columnName` | Grid column that displays the aggregate |
+| `type` | `Sum`, `Average`, `Min`, `Max`, or `Count`; use `Custom` with `customAggregate` |
+| `format` | Number format for the aggregate output |
+| `footerTemplate` | Footer content; aggregate result token is based on the configured type |
+| `showChildSummary` | On `<e-gantt-aggregate>`, defaults to `true`; set `false` to omit the result from parent summary rows |
+
+```cshtml
+<e-gantt-aggregates>
+    <e-gantt-aggregate showChildSummary="true">
+        <e-gantt-aggregate-columns>
+            <e-gantt-aggregate-column field="Cost" columnName="Cost"
+                type="Sum" format="C0" footerTemplate="Total: ${Sum}">
+            </e-gantt-aggregate-column>
+        </e-gantt-aggregate-columns>
+    </e-gantt-aggregate>
+</e-gantt-aggregates>
+```
+
+Add a matching `<e-gantt-column field="Cost">` to display the value in the grid. A `customAggregate` function can implement application-defined calculations. Aggregates summarize data for display; they do not write to task fields or alter schedule calculations.
 
 ---
 

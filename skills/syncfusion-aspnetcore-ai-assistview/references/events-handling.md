@@ -47,7 +47,7 @@ The `promptRequest` event is triggered when the prompt request is made in the AI
 |---|---|---|
 | `prompt` | `string` | The text of the prompt that was submitted. |
 | `attachedFiles` | `FileInfo[]` | Files attached along with the prompt request. |
-| `promptSuggestions` | `string[]` | The current list of prompt suggestions at the time of the request. |
+| `promptSuggestions` | `(string \| StarterPrompt)[]` | The current list of prompt suggestions at the time of the request. |
 | `responseToolbarItems` | `ToolbarItemModel[]` | Toolbar items to display in the response area. |
 | `cancel` | `boolean` | Set to `true` to cancel the prompt request and prevent default processing. |
 | `name` | `string` | The name of the event. |
@@ -57,7 +57,11 @@ The `promptRequest` event is triggered when the prompt request is made in the AI
 @using System.Text.Json;
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new StarterPrompt { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
     var prompts = new[]
     {
         new { prompt = "How do I prioritize my tasks?", response = "Prioritize tasks by urgency and impact: tackle high-impact tasks first, delegate when possible, and break large tasks into smaller steps." },
@@ -116,7 +120,11 @@ The `promptChanged` event is triggered when the prompt text is changed in the AI
 @using System.Text.Json;
 
 @{
-    var suggestions = new string[] { "How do I prioritize my tasks?", "How can I improve my time management skills?" };
+    var suggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "How do I prioritize my tasks?", Prompt = "How do I prioritize my tasks?" },
+        new StarterPrompt { Label = "How can I improve my time management skills?", Prompt = "How can I improve my time management skills?" }
+    };
     var prompts = new[]
     {
         new { prompt = "How do I prioritize my tasks?", response = "Prioritize tasks by urgency and impact: tackle high-impact tasks first, delegate when possible, and break large tasks into smaller steps." },
@@ -350,7 +358,8 @@ The following arguments are available in the `attachmentRemoving` event handler:
 | Argument | Type | Description |
 |---|---|---|
 | `cancel` | `boolean` | Defines whether the current action can be prevented. |
-| `currentRequest` | `XMLHttpRequest` | Returns the XMLHttpRequest instance that is associated with the remove action. |
+| `attachment` | Attachment | Returns the attachment selected for removal. |
+| `customHeaders` | `{ [key: string]: string }[]` | Defines the additional request headers that are sent with the remove action. |
 | `customFormData` | `{ [key: string]: Object }[]` | Defines the additional data with key and value pair format that will be submitted to the remove action. |
 | `event` | `MouseEvent \| TouchEvent \| KeyboardEventArgs` | Returns the original event arguments. |
 | `filesData` | [`FileInfo[]`](https://ej2.syncfusion.com/documentation/api/uploader/fileinfo) | Returns the list of files' details that will be removed. |

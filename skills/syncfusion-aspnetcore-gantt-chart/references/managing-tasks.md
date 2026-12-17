@@ -14,6 +14,7 @@
 - [Taskbar Editing](#taskbar-editing)
   - [Prevent Taskbar Editing for Specific Tasks](#prevent-taskbar-editing-for-specific-tasks)
 - [Task Dependencies](#task-dependencies)
+- [Task Copy and Paste](#task-copy-and-paste)
 - [Adding Tasks](#adding-tasks)
   - [Programmatic Add — addRecord](#programmatic-add--addrecord)
 - [Deleting Tasks](#deleting-tasks)
@@ -344,6 +345,22 @@ Type the dependency string directly into the Predecessor/Dependency column cell 
 Open the Edit dialog → Dependency tab → select predecessor task and type. Supports all dependency types: `FS`, `SS`, `FF`, `SF`.
 
 > Map the dependency field via `dependency="Dependency"` in `<e-gantt-taskfields>`. On mobile, only `FS` type can be created via taskbar drag; use cell or dialog for other types.
+
+---
+
+## Task Copy and Paste
+
+Set `allowTaskCopyPaste="true"`, enable `allowSelection`, use row selection (`selectionSettings.mode="Row"` or `"Both"`), and enable `editSettings.allowAdding` because paste inserts new tasks. Set `selectionSettings.type="Multiple"` to copy multiple selected rows.
+
+```cshtml
+<ejs-gantt id="Gantt" dataSource="ViewBag.DataSource"
+           allowTaskCopyPaste="true" allowSelection="true">
+    <e-gantt-selectionsettings mode="Row" type="Multiple"></e-gantt-selectionsettings>
+    <e-gantt-editsettings allowAdding="true"></e-gantt-editsettings>
+</ejs-gantt>
+```
+
+Use `Ctrl+C` / `Ctrl+V` (or `Command+C` / `Command+V` on macOS); pasted tasks are inserted below the selected row, and copied hierarchies include child tasks. There is no built-in toolbar button or touch gesture. Cell selection is unsupported.
 
 ---
 

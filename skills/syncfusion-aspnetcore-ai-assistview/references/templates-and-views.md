@@ -76,7 +76,7 @@ You can use the `promptItemTemplate` property to customize the prompt items in t
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -151,7 +151,7 @@ You can use the `responseItemTemplate` property to customize response items with
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -222,7 +222,7 @@ You can use the `responseAnimationTemplate` property to display a custom loading
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -345,7 +345,11 @@ You can use the `promptSuggestionItemTemplate` property to customize the prompt 
 @using System.Text.Json;
 
 @{
-    var defaultSuggestions = new string[] { "Best practices for clean, maintainable code?", "How to optimize code editor for speed?" };
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "Best practices for clean, maintainable code?", Prompt = "Best practices for clean, maintainable code?" },
+        new StarterPrompt { Label = "How to optimize code editor for speed?", Prompt = "How to optimize code editor for speed?" }
+    };
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
@@ -618,3 +622,16 @@ You can use the `activeView` property to set the active view in the AI AssistVie
     }
 </style>
 ```
+
+### Custom View Defaults
+
+Each entry of the `views` collection has these settings:
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `type` | `Assist` or `Custom` | - | Kind of view. |
+| `name` | `string` | - | Header name of the view. |
+| `iconCss` | `string` | `e-assistview-icon` | Icon class of the view header. |
+| `viewTemplate` | `string` or function | - | Content of the view. |
+
+The `activeView` property of AI AssistView (default `0`) sets the view shown first. Switching between views raises the `viewChange` event, with `activeView` and `previousView` in its arguments. Split view panes are described in [Split View](split-view.md).

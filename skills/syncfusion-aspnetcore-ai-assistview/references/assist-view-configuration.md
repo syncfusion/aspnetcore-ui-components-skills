@@ -8,7 +8,7 @@
 - [Adding Prompt Suggestions](#adding-prompt-suggestions)
 - [Adding Suggestion Headers](#adding-suggestion-headers)
 - [Adding Prompt Icon CSS](#adding-prompt-icon-css)
-- [Adding Response Icon CSS](#adding-response-icon-css)
+- [Assistant Icon and Response Avatar](#assistant-icon-and-response-avatar)
 - [Show or Hide Clear Button](#show-or-hide-clear-button)
 - [Show or Hide Header](#show-or-hide-header)
 - [Marking Response as Helpful](#marking-response-as-helpful)
@@ -77,7 +77,7 @@ You can use the `prompts` property to initialize the control with the configured
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -128,7 +128,12 @@ You can use markdown syntax like **bold**, *italic*, headings, lists, code block
         }
     };
     var promptsJson = JsonSerializer.Serialize(markdownData);
-    var markdownSuggestions = new string[] { "What is Markdown?", "How do I use bold?", "Show code block example" };
+    var markdownSuggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "What is Markdown?", Prompt = "What is Markdown?" },
+        new StarterPrompt { Label = "How do I use bold?", Prompt = "How do I use bold?" },
+        new StarterPrompt { Label = "Show code block example", Prompt = "Show code block example" }
+    };
 
 }
 
@@ -160,14 +165,18 @@ You can use markdown syntax like **bold**, *italic*, headings, lists, code block
 
 ## Adding Prompt Suggestions
 
-You can use the `promptSuggestions` property to add suggestions that help users refine their prompts. Additionally, custom headers can be set for suggestions further enhancing the user experience.
+You can use the `promptSuggestions` property to add suggestions that help users refine their prompts. Each suggestion is a `StarterPrompt`: `label` is the chip text and `prompt` is the text sent when the user picks it. Plain strings are also accepted. Additionally, custom headers can be set for suggestions further enhancing the user experience.
 
 ```razor
 @using Syncfusion.EJ2.InteractiveChat;
 @using System.Text.Json;
 
 @{
-    var defaultSuggestions = new string[] { "Best practices for clean, maintainable code?", "How to optimize code editor for speed?" };
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "Best practices for clean, maintainable code?", Prompt = "Best practices for clean, maintainable code?" },
+        new StarterPrompt { Label = "How to optimize code editor for speed?", Prompt = "How to optimize code editor for speed?" }
+    };
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
@@ -184,7 +193,7 @@ You can use the `promptSuggestions` property to add suggestions that help users 
             var response1 = "Use clear naming, break code into small functions, avoid repetition, write tests, and follow coding standards.";
             var response2 = "Install useful extensions, set up shortcuts, enable linting, and customize settings for smoother development.";
             var defaultResponse = 'For real-time prompt processing, connect the AIAssistView component to your preferred AI service, such as OpenAI or Azure Cognitive Services. Ensure you obtain the necessary API credentials to authenticate and enable seamless integration.';
-            assistObj.addPromptResponse(args.prompt === assistObj.promptSuggestions[0] ? response1 : args.prompt === assistObj.promptSuggestions[1] ? response2 : defaultResponse);
+            assistObj.addPromptResponse(args.prompt === assistObj.promptSuggestions[0].prompt ? response1 : args.prompt === assistObj.promptSuggestions[1].prompt ? response2 : defaultResponse);
         }, 2000);
     }
 </script>
@@ -199,7 +208,11 @@ You can use the `promptSuggestionsHeader` property to set the header text for th
 @using System.Text.Json;
 
 @{
-    var defaultSuggestions = new string[] { "Best practices for clean, maintainable code?", "How to optimize code editor for speed?" };
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "Best practices for clean, maintainable code?", Prompt = "Best practices for clean, maintainable code?" },
+        new StarterPrompt { Label = "How to optimize code editor for speed?", Prompt = "How to optimize code editor for speed?" }
+    };
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
@@ -216,7 +229,7 @@ You can use the `promptSuggestionsHeader` property to set the header text for th
             var response1 = "Use clear naming, break code into small functions, avoid repetition, write tests, and follow coding standards.";
             var response2 = "Install useful extensions, set up shortcuts, enable linting, and customize settings for smoother development.";
             var defaultResponse = 'For real-time prompt processing, connect the AIAssistView component to your preferred AI service, such as OpenAI or Azure Cognitive Services. Ensure you obtain the necessary API credentials to authenticate and enable seamless integration.';
-            assistObj.addPromptResponse(args.prompt === assistObj.promptSuggestions[0] ? response1 : args.prompt === assistObj.promptSuggestions[1] ? response2 : defaultResponse);
+            assistObj.addPromptResponse(args.prompt === assistObj.promptSuggestions[0].prompt ? response1 : args.prompt === assistObj.promptSuggestions[1].prompt ? response2 : defaultResponse);
         }, 2000);
     }
 </script>
@@ -233,7 +246,7 @@ You can customize the appearance of the prompter avatar by using the `promptIcon
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
@@ -259,9 +272,11 @@ You can customize the appearance of the prompter avatar by using the `promptIcon
 </script>
 ```
 
-## Adding Response Icon CSS
+## Assistant Icon and Response Avatar
 
-You can use the `responseIconCss` property to customize the appearance of the responder avatar. By default, the `e-assistview-icon` class is added as the built-in AI AssistView response icon.
+The `assistantIcon` property sets the assistant's icon in the sidebar, popup header, response avatars and Skills & connectors view. It takes an image URL (`http(s)`, `data:image/`, `blob:` or a path such as `./logo.svg`) or icon CSS classes such as `e-icons e-assist-ai-chat`. When it is empty, the default icon is shown.
+
+The `showResponseAvatar` property (default `true`) shows or hides the avatar next to each response.
 
 ```razor
 @using Syncfusion.EJ2.InteractiveChat;
@@ -270,14 +285,14 @@ You can use the `responseIconCss` property to customize the appearance of the re
 @{
     var promptsData = new[]
     {
-        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestionData = new List<string> { } }
+        new { prompt = "What is AI?", response = "<div> AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem - solving, and decision - making.</ div >", suggestions = new List<string> { } }
     };
 
     var promptsJson = JsonSerializer.Serialize(promptsData);
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
-    <ejs-aiassistview id="aiAssistView" prompts="@promptsData" responseIconCss="e-icons e-bullet-4" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
+    <ejs-aiassistview id="aiAssistView" prompts="@promptsData" assistantIcon="e-icons e-bullet-4" promptRequest="onPromptRequest" created="onCreated"></ejs-aiassistview>
 </div>
 
 <script>
@@ -404,7 +419,11 @@ You can use the `enableScrollToBottom` property to show or hide the scroll-to-bo
         }
     };
     var promptsJson = JsonSerializer.Serialize(promptsData);
-    var defaultSuggestions = new string[] { "What tools or apps can help me prioritize tasks?", "How do I manage multiple projects effectively?" };
+    var defaultSuggestions = new List<StarterPrompt>
+    {
+        new StarterPrompt { Label = "What tools or apps can help me prioritize tasks?", Prompt = "What tools or apps can help me prioritize tasks?" },
+        new StarterPrompt { Label = "How do I manage multiple projects effectively?", Prompt = "How do I manage multiple projects effectively?" }
+    };
 }
 
 <div class="aiassist-container" style="height: 350px; width: 650px;">
