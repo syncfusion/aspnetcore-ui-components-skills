@@ -1,6 +1,6 @@
 ---
 name: syncfusion-aspnetcore-scheduler
-description: Implement Syncfusion ASP.NET Core Scheduler component for scheduling appointments, events, and resource management. Use this when creating calendar scheduling solutions with appointment management, resource scheduling, multiple calendar views (day, week, month, timeline), recurring events, and CRUD operations. This skill covers data binding, timezone support, event templates, and timescale configuration.
+description: Implement Syncfusion ASP.NET Core Scheduler component for scheduling appointments, events, and resource management. Use this when creating calendar scheduling solutions with appointment management, resource scheduling, multiple calendar views (day, week, month, timeline), recurring events, and CRUD operations. This skill covers data binding, timezone support, event templates, and timescale configuration. It also covers event spacing, event placement (Exact or Slot), fixed (pinned) resource rows, summary rows, columns and group summary, timeline zoom levels, undo and redo, scroll tracker for synchronized Schedulers, and drag restriction by time or resource.
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -22,6 +22,14 @@ The Syncfusion ASP.NET Core Scheduler is a comprehensive component for managing 
 - **Event Operations:** Drag-and-drop rescheduling, resizing, and inline editing
 - **Event Buffer:** Reserving setup, preparation, or recovery time before and after each appointment
 - **Current Time Indicator:** Highlighting the current time on the time-grid and timeline views
+- **Event Spacing:** Gap, leading, and trailing space between events and tracks, per Scheduler or per view
+- **Event Placement:** Exact or Slot placement of events in timeline and Month views
+- **Fixed Rows:** Pinned resource rows at the top of timeline views, with user pin and unpin
+- **Summary Rows and Columns:** Totals in a summary row, a summary column, and group summary cells
+- **Timeline Zoom:** Zoom presets for timeline views, selected with `zoomLevel`
+- **Undo and Redo:** Reverse event changes with the undo history, using `undo()` and `redo()`
+- **Scroll Tracker:** Read and set scroll positions, scroll to a target, and keep two Schedulers in step
+- **Drag Restriction:** Move an event in time only, or across resources only
 
 ## Documentation and Navigation Guide
 
@@ -70,6 +78,58 @@ The Syncfusion ASP.NET Core Scheduler is a comprehensive component for managing 
 - Customizing `currentTimeIndicatorSettings` (`showTime`, `showPreviousDates`, `onTop`)
 - Updating settings at runtime with `dataBind()`
 - Supported time-grid and timeline views
+
+### Event Spacing
+📄 **Read:** [references/event-spacing.md](references/event-spacing.md)
+- Set `gap`, `leadingSpace`, and `trailingSpace` with `e-schedule-eventspacing` on the Scheduler
+- Override the values for one view with `e-schedule-view-eventspacing`
+- Know which views apply spacing. Agenda, Year, and Month Agenda ignore it.
+- Use Event Buffer, not spacing, to reserve time that must take part in conflict detection
+
+### Event Placement
+📄 **Read:** [references/event-placement.md](references/event-placement.md)
+- Choose `Exact` or `Slot` placement with `placement` on `e-schedule-eventsettings`
+- Override the mode for one view with `eventPlacement` on `e-schedule-view`
+- Apply placement in all timeline views and the Month view
+- Keep it separate from `spannedEventPlacement`, which decides where multi-day events are drawn
+
+### Fixed Rows
+📄 **Read:** [references/fixed-rows.md](references/fixed-rows.md)
+- Enable pinned resource rows with `e-group-fixedrows` inside `e-schedule-group`
+- Map the initial fixed state with `fixedField` on `e-schedule-resource`
+- Customize the separator with `showSeparator`, `separatorTemplate`, `separatorPanelTemplate`, and `separatorTimeTemplate`
+- Set fixed rows for one view with `e-view-group-fixedrows` inside `e-schedule-view-group`
+- Add user pin and unpin controls through `resourceHeaderTemplate`
+- Read the fixed rows with `getFixedResources()` and follow the `resourceFix`, `resourceFixed`, `resourceUnfix`, and `resourceUnfixed` action events
+
+### Summary Rows, Columns, and Group Summary
+📄 **Read:** [references/summary-rows-columns-and-group-summary.md](references/summary-rows-columns-and-group-summary.md)
+- Enable `e-schedule-summaryrow`, `e-schedule-summarycolumn`, or `e-schedule-groupsummary`
+- Set the time range of each cell with `cellUnit`. The allowed values differ between the row and the column.
+- Fill the values in `renderSummaryCell` with `args.text`, using `args.startTime` and `args.endTime`
+- Handle clicks with `summaryCellClick`, and use `refreshSummary()` and `getSummaryCellDetails()`
+
+### Timeline Zoom
+📄 **Read:** [references/timeline-zoom.md](references/timeline-zoom.md)
+- Define ordered zoom levels in `e-schedule-zoomlevels`, each with a unique `key`
+- Select the active level with `zoomLevel`, which takes the `key` of a zoom level
+- Limit zoom levels to the timeline views
+
+### Undo and Redo
+📄 **Read:** [references/undo-redo.md](references/undo-redo.md)
+- Enable `e-schedule-undoredosettings` with `enable` and `historyLimit`
+- Call `undo()`, `redo()`, `undoAll()`, `redoAll()`, `clearUndoRedoHistory()`, and `getUndoRedoHistory()`
+
+### Scroll Tracker and Partner Schedulers
+📄 **Read:** [references/scroll-tracker.md](references/scroll-tracker.md)
+- Read and set scroll positions with `getScrollPosition()` and `setScrollPosition()`
+- Scroll to a date, resource, or event with `scrollToTarget()`
+- Keep two Schedulers in step with the `scrollChange` event and a guard flag
+
+### Drag Restriction
+📄 **Read:** [references/drag-restriction.md](references/drag-restriction.md)
+- Set `eventDragRestriction` to `None`, `Resource`, or `Time` on the Scheduler
+- Apply the restriction only when the events are grouped with `e-schedule-group`
 
 ### Virtual Scrolling
 📄 **Read:** [references/virtual-scrolling.md](references/virtual-scrolling.md)
