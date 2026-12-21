@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-scheduler
 description: Implement Syncfusion ASP.NET Core Scheduler component for scheduling appointments, events, and resource management. Use this when creating calendar scheduling solutions with appointment management, resource scheduling, multiple calendar views (day, week, month, timeline), recurring events, and CRUD operations. This skill covers data binding, timezone support, event templates, and timescale configuration. It also covers event spacing, event placement (Exact or Slot), fixed (pinned) resource rows, summary rows, columns and group summary, timeline zoom levels, undo and redo, scroll tracker for synchronized Schedulers, and drag restriction by time or resource.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing ASP.NET Core Scheduler

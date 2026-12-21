@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion ASP.NET Core Popup 
 metadata:
   author: "Syncfusion Inc"
   category: "Popups"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET Core Popups

@@ -5,7 +5,7 @@ description: |
   that adapt seamlessly to mobile and desktop layouts.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Navigation Components"
 ---
 

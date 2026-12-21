@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion ASP.NET Core dropdo
 metadata:
   author: "Syncfusion Inc"
   category: "Dropdowns"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion ASP.NET Core Dropdowns

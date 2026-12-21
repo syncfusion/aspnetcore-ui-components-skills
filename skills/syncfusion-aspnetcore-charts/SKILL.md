@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-charts
 description: Implements Syncfusion ASP.NET Core Chart (SfChart) for data visualization. Use this when building charts, visualizing time-series or categorical data, or creating dashboards. Covers series configuration (line, bar, pie), axes, tooltips, legends, and customization for ASP.NET Core applications.
 metadata:
     author: "Syncfusion Inc"
-    version: "34.1.29"
+    version: "36.1.28"
     category: "Data Visualization"
 ---
 

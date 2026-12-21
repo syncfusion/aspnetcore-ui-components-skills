@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-form-renderer
 description: Comprehensive guide to implementing, configuring, and customizing Syncfusion ASP.NET Core Form Renderer forms from JSON schemas. Use when building or troubleshooting Razor Pages forms, defining schemas and tag helpers, choosing supported field widgets, rendering wizard pages, matrix questions, or repeatable dynamic panels, configuring layouts and templates, adding validation and conditional rules, binding remote data, configuring grid data sources and columns, using expressions, handling submit/change/button events, or implementing grouped actions. Check the component support matrix before applying conditional rules.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET Core Form Renderer

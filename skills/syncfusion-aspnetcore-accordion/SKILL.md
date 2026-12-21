@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-accordion
 description: Implement Syncfusion Accordion component for organizing expandable navigation and content sections with single or multiple pane expansion support.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Navigation"
 ---
 

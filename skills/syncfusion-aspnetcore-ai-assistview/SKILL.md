@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-ai-assistview
 description: Implement the Syncfusion ASP.NET Core AI AssistView control for interactive AI-powered assistance interfaces. Use this skill when implementing AI assistants, prompt suggestions, connectors and skills in the prompt editor, custom views, file attachments, markdown responses, customizable templates, regenerable responses, reasoning display (chain of thought, `showReasoning`), generative UI interfaces (`generativeUi`, `uiTemplates`), Text-to-Speech conversion, Speech-to-Text voice input, response metrics, or customizing advanced AI conversation UI in ASP.NET Core applications. Also covers human-in-the-loop approval, permission modes (Manual, Auto, Bypass), tool activity and multi-agent activity, agent, plan and ask modes, plans and checkpoints, conversation history and multiple-chat split view, sources and citations, quote reply, prompt history recall, answer feedback, smart auto-scroll, math equations (KaTeX), Mermaid diagrams, Model Context Protocol (MCP) connectors, model picker, file preview, budgets and usage, voice mode.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET Core AI AssistView Control

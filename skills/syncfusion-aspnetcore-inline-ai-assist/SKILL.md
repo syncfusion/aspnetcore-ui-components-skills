@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-inline-ai-assist
 description: Implement Syncfusion ASP.NET Core Inline AI Assist control for real-time text processing and AI-powered features. Use this skill when users need intelligent prompt suggestions, AI-assisted content generation, command popups, response actions, positioning AI assist popups, or Speech-to-Text voice input in ASP.NET Core applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET Core Inline AI Assist Control

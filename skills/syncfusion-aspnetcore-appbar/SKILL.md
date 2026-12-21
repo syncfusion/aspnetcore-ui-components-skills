@@ -3,7 +3,7 @@ name: syncfusion-aspnetcore-appbar
 description: Implement Syncfusion AppBar component to provide consistent top-level navigation and actions in your ASP.NET Core applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Navigation Components"
 ---
 
