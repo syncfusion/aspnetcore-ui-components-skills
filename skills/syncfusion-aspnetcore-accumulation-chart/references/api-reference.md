@@ -318,10 +318,11 @@ Represents a data series in the accumulation chart.
 | `Template` | `string` | null | HTML template for labels |
 | `Format` | `string` | "" | Number format (e.g., "p1", "n2", "c2") |
 | `TextWrap` | `TextWrap` | "Normal" | Text wrapping: Normal, Wrap, AnyWhere |
-| `MaxWidth` | `double` | NaN | Max label width (pixels) |
+| `MaxWidth` | `double` | null | Upper bound on label width (pixels) |
+| `TextOverflow` | `LabelOverflow` | "Ellipsis" | Overflow when not wrapping: Ellipsis, Clip |
 | `Font` | `AccumulationChartFont` | null | Font configuration |
 | `Border` | `object` | null | Label border configuration |
-| `ConnectorStyle` | `AccumulationChartConnector` | - | Connector type: Line, Curve |
+| `ConnectorStyle` | `AccumulationChartConnector` | type "Line", length null (rendered as 4%) | Connector type: Line, Curve |
 | `Rx` | `double` | - | Rotation angle |
 | `Ry` | `double` | - | Rotation point offset Y |
 

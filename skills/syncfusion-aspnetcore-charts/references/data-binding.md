@@ -472,21 +472,23 @@ Handle null, undefined, or missing data points.
 ```
 
 **Modes:**
-- `Gap`: Leave gap in the chart
+- `Gap` (default): The point is not drawn; the series breaks
 - `Zero`: Treat as zero value
-- `Average`: Use average of surrounding points
-- `Drop`: Completely remove the point
+- `Average`: Use average of previous and next points
+- `Drop`: Hide the point without joining neighbours; on a Category axis the category is removed only when every visible `Drop` series is empty there
+
+See [empty-points.md](empty-points.md) for all modes, `Drop` category removal and `xValueMode`/`xValueText`.
 
 ### Example with Null Data
 
 ```csharp
 ViewBag.ChartData = new object[]
 {
-    new { x = "Jan", y = 35 },
+    new { x = "Jan", y = (double?)35 },
     new { x = "Feb", y = (double?)null },  // Empty point
-    new { x = "Mar", y = 34 },
+    new { x = "Mar", y = (double?)34 },
     new { x = "Apr", y = (double?)null },  // Empty point
-    new { x = "May", y = 40 }
+    new { x = "May", y = (double?)40 }
 };
 ```
 

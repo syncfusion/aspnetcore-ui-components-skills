@@ -36,6 +36,20 @@ Axes define the scale and organization of data in a chart. Syncfusion ASP.NET Co
 
 Default axis type for numerical data.
 
+#### Decimal Intervals and Labels (`allowDecimals`)
+
+Use `allowDecimals` (`bool`, default `true`) on numeric (`Double`) axes to control whether decimal intervals and labels appear:
+
+- `true` (default): Allows decimal intervals and labels when required.
+- `false`: Displays only whole-number intervals and labels.
+
+```cshtml
+<e-chart-primaryyaxis valueType="@Syncfusion.EJ2.Charts.ValueType.Double"
+                      allowDecimals="false"
+                      title="Value">
+</e-chart-primaryyaxis>
+```
+
 ```cshtml
 <ejs-chart id="chart">
     <e-chart-primaryxaxis valueType="@Syncfusion.EJ2.Charts.ValueType.Double" 

@@ -355,6 +355,62 @@ Handle selection events:
 </script>
 ```
 
+### Shape Selected Coordinates
+
+The `shapeSelected` event arguments include `x` and `y`. They hold the viewport coordinates (`clientX` and `clientY`) of the interaction that selected the shape. Use them to place a popup or context menu at the selected shape.
+
+Check that `x` and `y` exist before you read them. Use `position: fixed` for the popup, so it uses the same coordinate space as `x` and `y`.
+
+```cshtml
+<ejs-maps id="maps" height="600px" shapeSelected="onShapeSelected">
+    <e-maps-layers>
+        <e-maps-layer shapeData="worldMap">
+            <e-layersettings-selectionsettings
+                enable="true"
+                fill="#007bff">
+            </e-layersettings-selectionsettings>
+        </e-maps-layer>
+    </e-maps-layers>
+</ejs-maps>
+
+<div id="shapePopup" class="shape-popup"></div>
+
+<style>
+    .shape-popup {
+        position: fixed;
+        display: none;
+        z-index: 1000;
+        padding: 10px 14px;
+        background-color: #ffffff;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    function onShapeSelected(args) {
+        var popup = document.getElementById('shapePopup');
+
+        if (!popup || args.x === undefined || args.y === undefined) {
+            return;
+        }
+
+        var name = (args.data && args.data.name) ? args.data.name : 'Selected shape';
+        popup.textContent = name;
+        popup.style.left = args.x + 'px';
+        popup.style.top = args.y + 'px';
+        popup.style.display = 'block';
+    }
+</script>
+```
+
+Use `textContent` for popup text. Shape names come from the map data, so do not insert them with `innerHTML`.
+
+Set `pointer-events: none` on the popup so it does not block clicks on the map. Hide the popup again when the page needs it closed, for example from a click on a close button.
+
 ### Multi-Selection
 
 Allow selecting multiple shapes:

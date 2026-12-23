@@ -507,16 +507,12 @@ Handle missing or null data points:
 
 ```cshtml
 <e-series dataSource="@ViewBag.ChartData" xName="X" yName="Y">
-    <e-series-emptypoint mode="Average" fill="gray">
-    </e-series-emptypoint>
+    <e-series-emptypointsettings mode="@Syncfusion.EJ2.Charts.EmptyPointMode.Average" fill="gray">
+    </e-series-emptypointsettings>
 </e-series>
 ```
 
-**Empty point modes:**
-- `Gap` - Leave gap in the line
-- `Zero` - Treat as zero
-- `Average` - Use average of adjacent points
-- `Drop` - Drop the point entirely
+See [empty-points.md](empty-points.md) for all modes, `Drop` category removal and `xValueMode`/`xValueText`.
 
 ### Tooltips
 

@@ -297,6 +297,22 @@ public class RangeData
 - `{value}K` - Thousands shorthand (10K)
 - `{value}M` - Millions shorthand (1.5M)
 
+### Decimal Intervals and Labels (`allowDecimals`)
+
+Use `allowDecimals` (`bool`, default `true`) when `valueType` is `Double` to control whether decimal intervals and labels appear:
+
+- `true` (default): Allows decimal intervals and labels when required.
+- `false`: Displays only whole-number intervals and labels.
+
+```cshtml
+<ejs-rangenavigator id="rangeNavigatorDecimals" valueType="Double" allowDecimals="false">
+    <e-rangenavigator-rangenavigatorseriescollection>
+        <e-rangenavigator-rangenavigatorseries dataSource="@Model.Data" xName="x" yName="y" type="Area">
+        </e-rangenavigator-rangenavigatorseries>
+    </e-rangenavigator-rangenavigatorseriescollection>
+</ejs-rangenavigator>
+```
+
 ## Smart Label Handling
 
 The `labelIntersectAction` property prevents overlapping labels when space is tight.

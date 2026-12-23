@@ -125,6 +125,19 @@ The category axis can also be rendered based on the index values of the data sou
 
 Numeric axes display numeric values on the axis. Used for Y-axis by default.
 
+### Decimal Intervals and Labels (`allowDecimals`)
+
+Use `allowDecimals` (`bool`, default `true`) on numeric (`Double`) axes to control whether decimal intervals and labels appear:
+
+- `true` (default): Allows decimal intervals and labels when required.
+- `false`: Displays only whole-number intervals and labels.
+
+```cshtml
+<e-chart3d-primaryyaxis valueType="@Syncfusion.EJ2.Charts.ValueType.Double"
+                          allowDecimals="false">
+</e-chart3d-primaryyaxis>
+```
+
 ### Basic Numeric Axis
 
 ```cshtml

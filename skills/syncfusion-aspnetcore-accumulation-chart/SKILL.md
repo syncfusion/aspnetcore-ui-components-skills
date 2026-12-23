@@ -129,7 +129,7 @@ Use this skill when you need to:
 
 **What you'll learn:**
 - Data label visibility, positioning, and templates
-- Smart labels for overlap prevention
+- Smart labels for overlap prevention, including the EJ2 36.1.1 smart placement of outside Pie/Doughnut labels (title/legend avoidance, hidden labels, wrapping/trimming)
 - Connector lines for outside labels
 - Tooltip configuration and templates
 - Legend positioning, alignment, and customization
@@ -482,15 +482,16 @@ Configures data labels displayed on data points.
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `Visible` | `bool` | false | Show/hide data labels |
-| `Position` | `string` | "Outside" | Label position: Inside or Outside |
+| `Position` | `string` | "Inside" | Label position: Inside or Outside |
 | `Name` | `string` | null | Field name for label text |
 | `Template` | `string` | null | HTML template for labels |
 | `Format` | `string` | null | Number format (e.g., "p1", "n2", "c2") |
 | `TextWrap` | `string` | "Normal" | Text wrapping: Normal, Wrap, AnyWhere |
 | `MaxWidth` | `double` | null | Max label width (pixels) |
+| `TextOverflow` | `string` | "Ellipsis" | Overflow: Ellipsis or Clip |
 | `Font` | `object` | null | Font configuration |
 | `Border` | `object` | null | Label border configuration |
-| `ConnectorStyle` | `string` | "Line" | Connector type: Line or Curve |
+| `ConnectorStyle` | `object` | type "Line", length null (4%) | Connector type: Line or Curve |
 
 ### AccumulationChartLegendSettings Class
 
@@ -600,7 +601,7 @@ Configures tooltips for the chart.
 | `position` | string | Inside or Outside | `"Outside"` |
 | `name` | string | Field name for label text | `"text"` |
 | `template` | string | Custom HTML template | `"<div>${point.x}: ${point.y}%</div>"` |
-| `connectorStyle` | string | Line or Curve | `"Curve"` |
+| `connectorStyle` | object | Connector type Line (default) or Curve | `{type: "Curve"}` |
 | `font` | object | Font customization | `{size: '12px', color: '#000'}` |
 
 ## Common Use Cases

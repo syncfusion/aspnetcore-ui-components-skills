@@ -549,6 +549,8 @@ Handle missing data:
 </e-series>
 ```
 
+With `mode="@Syncfusion.EJ2.Charts.EmptyPointMode.Drop"` on a Category axis, a category where every `Drop` series is empty is removed and the remaining side-by-side columns are centred. See [empty-points.md](empty-points.md) for all modes, `Drop` category removal and `xValueMode`/`xValueText`.
+
 ## When to Use
 
 ### Column Chart Usage

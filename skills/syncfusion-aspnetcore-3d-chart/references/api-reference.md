@@ -616,3 +616,4 @@ Install-Package Syncfusion.EJ2.AspNet.Core -Version 33.1.44
 - **Series Type:** Supported 3D series types include Column, Bar, and Area. Choose based on visualization requirements.
 - **Export Support:** Enable export feature with `EnableExport="true"` to support PNG, JPEG, SVG, and PDF formats.
 - **Platform Specific:** This API reference is exclusively for Syncfusion ASP.NET Core. For other platforms (JavaScript, Vue, React, Angular, Blazor), refer to platform-specific documentation.
+

@@ -78,6 +78,7 @@ Creates a new instance of the Stock Chart component.
 ### Primary Axes
 - **`primaryXAxis`** (StockChartPrimaryXAxis): [Primary X-axis configuration for horizontal axis. Default: null](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.StockChart.html#Syncfusion_EJ2_Charts_StockChart_PrimaryXAxis)
 - **`primaryYAxis`** (StockChartPrimaryYAxis): [Primary Y-axis configuration for vertical axis. Default: null](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.StockChart.html#Syncfusion_EJ2_Charts_StockChart_PrimaryYAxis)
+  - `allowDecimals` (`bool`, default `true`): Applies only to numeric (`Double`) axes. `true` allows decimal intervals and labels when required; `false` displays only whole-number intervals and labels (e.g., `<e-stockchart-primaryyaxis allowDecimals="false">`).
 
 ### Secondary Axes
 - **`axes`** (List&lt;StockChartStockChartAxis&gt;): [Collection of secondary axes for multi-axis charts. Default: null](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.StockChart.html#Syncfusion_EJ2_Charts_StockChart_Axes)

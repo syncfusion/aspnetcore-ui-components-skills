@@ -350,6 +350,8 @@ ViewBag.UnitsData = new[]
 
 ## Empty Points Handling
 
+See [empty-points.md](empty-points.md) for all modes, `Drop` category removal and `xValueMode`/`xValueText`.
+
 ### Fill Empty Points
 
 ```cshtml
@@ -360,7 +362,7 @@ ViewBag.UnitsData = new[]
                   xName="Month" 
                   yName="Sales" 
                   type="@Syncfusion.EJ2.Charts.ChartSeriesType.Line">
-            <e-series-emptypointsettings mode="Gap"></e-series-emptypointsettings>
+            <e-series-emptypointsettings mode="@Syncfusion.EJ2.Charts.EmptyPointMode.Gap"></e-series-emptypointsettings>
         </e-series>
     </e-series-collection>
 </ejs-chart>
@@ -388,7 +390,7 @@ ViewBag.DataWithGaps = new[]
                   xName="Month" 
                   yName="Sales" 
                   type="@Syncfusion.EJ2.Charts.ChartSeriesType.Column">
-            <e-series-emptypointsettings mode="Average" fill="#FFC107"></e-series-emptypointsettings>
+            <e-series-emptypointsettings mode="@Syncfusion.EJ2.Charts.EmptyPointMode.Average" fill="#FFC107"></e-series-emptypointsettings>
         </e-series>
     </e-series-collection>
 </ejs-chart>
@@ -404,7 +406,7 @@ ViewBag.DataWithGaps = new[]
                   xName="Month" 
                   yName="Sales" 
                   type="@Syncfusion.EJ2.Charts.ChartSeriesType.Line">
-            <e-series-emptypointsettings mode="Zero"></e-series-emptypointsettings>
+            <e-series-emptypointsettings mode="@Syncfusion.EJ2.Charts.EmptyPointMode.Zero"></e-series-emptypointsettings>
             <e-series-marker visible="true"></e-series-marker>
         </e-series>
     </e-series-collection>
@@ -587,7 +589,7 @@ public IActionResult HighPerformance()
 
 **Combination Charts**: Use when you need to display different types of data with different scales or visualization needs in one chart.
 
-**Empty Points Handling**: Use to manage missing data gracefully - Gap for honest representation, Average for continuity, Zero for complete datasets.
+**Empty Points Handling**: Use to manage missing data gracefully - Gap for honest representation, Average for continuity, Zero for complete datasets, Drop to hide points (and remove fully empty categories on Category axes). See [empty-points.md](empty-points.md).
 
 **Custom Colors**: Use to match brand guidelines, highlight specific data points, or create visual hierarchies in your charts.
 

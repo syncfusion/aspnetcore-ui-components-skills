@@ -8,6 +8,7 @@ This guide covers all visual customization features for accumulation charts incl
   - [Basic Data Labels](#basic-data-labels)
   - [Label Positioning](#label-positioning)
   - [Smart Labels](#smart-labels)
+    - [Smart Placement of Outside Labels](#smart-placement-of-outside-labels)
   - [Label Templates](#label-templates)
   - [Connector Lines](#connector-lines)
   - [Text Mapping](#text-mapping)
@@ -84,7 +85,7 @@ Position labels inside or outside the chart:
     </e-accumulation-series-collection>
 </ejs-accumulationchart>
 
-<!-- Outside positioning (default) -->
+<!-- Outside positioning -->
 <ejs-accumulationchart id="outsideLabels">
     <e-accumulation-series-collection>
         <e-accumulation-series dataSource="@chartData" xName="Category" yName="Value">
@@ -96,8 +97,8 @@ Position labels inside or outside the chart:
 ```
 
 **Positions:**
-- `Inside` - Labels appear within slices
-- `Outside` - Labels appear outside with connector lines (default)
+- `Inside` - Labels appear within slices (default)
+- `Outside` - Labels appear outside with connector lines
 
 **When to use:**
 - **Inside:** Large slices, minimal labels, clean look
@@ -123,6 +124,130 @@ Automatically arrange labels to prevent overlapping:
 - Adjusts connector lines
 - Works best with outside positioning
 - Essential for charts with many small slices
+
+`enableSmartLabels` is `true` by default. `dataLabel.visible` is `false` and `dataLabel.position` is `Inside` by default, so set both for outside labels.
+
+#### Smart Placement of Outside Labels
+
+In EJ2 36.1.1 the placement of outside labels changed. There is no new property; existing properties behave differently.
+
+**Applies when all of these hold:**
+- `enableSmartLabels="true"` (default)
+- Series `type` is `Pie` (a doughnut is `Pie` with `innerRadius`)
+- `<e-accumulationseries-datalabel visible="true" position="Outside">`
+- Series `radius` is a percentage or pixel value, not a data field name
+
+**Behaviour:**
+1. Labels and connectors stay inside the plot area computed after title, subtitle and legend layout. They never cover the title, subtitle (multi-line, any `textAlignment`) or legend, and connectors never cross them. This holds after legend toggle and resize.
+2. When series `radius` is below 80%, the title position is `Top` and there is no `subTitle`, the title is drawn next to the pie; only labels that touch it move.
+3. A label first tries the slot just below the previous label on the same side, then searches up and down near its slice, at most max(2 × label height, pie radius) away. If nothing fits, the label is hidden instead of drawing a very long connector. Connector length is capped (about pie radius + connector length + label height).
+4. Connectors do not touch another label, its connector, or the 12 px gap between a connector end and its label, and do not pass through the pie.
+5. Labels near the top or bottom apex (within 30% of the radius from the vertical centre) may flip to the opposite side when a neighbour has no room. A label hidden in the first pass is retried on the opposite side.
+6. A `template` label that overlaps nothing keeps its position; its connector ends at the label edge.
+7. A moved label is fitted to the space: `textWrap="Wrap"` or `AnyWhere` wraps; `textWrap="Normal"` with `textOverflow="Ellipsis"` (default) trims with `...`; `textOverflow="Clip"` cuts. A label with no readable text left is hidden. With `textWrap` `Wrap`/`AnyWhere` or `maxWidth` set, every label is re-measured at its final spot. `maxWidth` (default null) is an upper bound on label width.
+8. With more than 30 points the search uses bigger steps for performance.
+
+**Not affected:** Funnel, Pyramid, `position="Inside"`, `enableSmartLabels="false"`, and Pie with `radius` mapped to a field.
+
+**Backward compatibility:** No API change, but label positions may differ from older versions, and some labels that used to draw with very long connectors are now hidden. To show them again, prefer these over disabling smart labels:
+- Increase the chart size
+- Reduce the series `radius`
+- Use `textWrap="Wrap"` with `maxWidth`
+- Use the legend or `groupTo` to reduce the number of slices
+
+`xValueMode`/`xValueText` (Cartesian chart empty point settings) do not apply to accumulation charts.
+
+**Complete sample:**
+
+```csharp
+// Pages/BrowserShare.cshtml.cs
+using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+public class BrowserData
+{
+    public string X { get; set; }
+    public double Y { get; set; }
+    public string Text { get; set; }
+}
+
+public class BrowserShareModel : PageModel
+{
+    public List<BrowserData> ChartData { get; set; }
+
+    public void OnGet()
+    {
+        ChartData = new List<BrowserData>
+        {
+            new BrowserData { X = "Chrome",  Y = 62, Text = "Chrome: 62%" },
+            new BrowserData { X = "Safari",  Y = 21, Text = "Safari: 21%" },
+            new BrowserData { X = "Edge",    Y = 11, Text = "Edge: 11%" },
+            new BrowserData { X = "Firefox", Y = 4,  Text = "Firefox: 4%" },
+            new BrowserData { X = "Opera",   Y = 2,  Text = "Opera: 2%" }
+        };
+    }
+}
+```
+
+```cshtml
+@page
+@model BrowserShareModel
+@addTagHelper *, Syncfusion.EJ2
+
+<ejs-accumulationchart id="browserShare" title="Browser Share" enableSmartLabels="true">
+    <e-accumulation-series-collection>
+        <e-accumulation-series dataSource="@Model.ChartData"
+                               xName="X"
+                               yName="Y"
+                               type="@Syncfusion.EJ2.Charts.AccumulationType.Pie"
+                               innerRadius="50%">
+            <e-accumulationseries-datalabel visible="true" position="Outside" name="Text">
+                <e-connectorstyle type="Line" length="20px"></e-connectorstyle>
+            </e-accumulationseries-datalabel>
+        </e-accumulation-series>
+    </e-accumulation-series-collection>
+</ejs-accumulationchart>
+
+<ejs-scripts></ejs-scripts>
+```
+
+`name` must match the C# property holding the label text (`Text` here; use `name="text"` if your field is `text`, as in anonymous objects with lowercase names).
+
+**Expected output:** all five labels outside the doughnut, none over the title, no overlaps, all inside the chart.
+
+**Tuning and disabling:**
+
+```cshtml
+<!-- Wrap long labels instead of trimming them -->
+<e-accumulationseries-datalabel visible="true" position="Outside" name="Text"
+                                textWrap="Wrap" maxWidth="90">
+</e-accumulationseries-datalabel>
+
+<!-- Keep one line and cut instead of adding "..." -->
+<e-accumulationseries-datalabel visible="true" position="Outside" name="Text"
+                                textWrap="Normal" textOverflow="Clip" maxWidth="90">
+</e-accumulationseries-datalabel>
+```
+
+```cshtml
+<!-- Turn smart placement off (labels may overlap) -->
+<ejs-accumulationchart id="noSmartLabels" enableSmartLabels="false">
+    <e-accumulation-series-collection>
+        <e-accumulation-series dataSource="@Model.ChartData" xName="X" yName="Y">
+            <e-accumulationseries-datalabel visible="true" position="Outside" name="Text">
+            </e-accumulationseries-datalabel>
+        </e-accumulation-series>
+    </e-accumulation-series-collection>
+</ejs-accumulationchart>
+```
+
+Related defaults: `textWrap` `Normal`, `textOverflow` `Ellipsis`, `maxWidth` null, `connectorStyle` type `Line` with length null (rendered as 4%), series `radius` null (rendered as 80%).
+
+API links:
+- [AccumulationDataLabelSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.AccumulationDataLabelSettings.html)
+- [EnableSmartLabels](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.AccumulationChart.html#Syncfusion_EJ2_Charts_AccumulationChart_EnableSmartLabels)
+- [TextWrap](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.TextWrap.html), [LabelOverflow](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.LabelOverflow.html), [AccumulationLabelPosition](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.AccumulationLabelPosition.html), [AccumulationType](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.AccumulationType.html)
+- [EJ2 dataLabel settings model](https://ej2.syncfusion.com/documentation/api/accumulation-chart/accumulationDataLabelSettingsModel/)
 
 ### Label Templates
 
@@ -270,6 +395,7 @@ Wrap long labels across multiple lines:
 **Text Wrap Options:**
 - `Normal` - No wrapping (default)
 - `Wrap` - Wrap based on maxWidth
+- `textOverflow`: `Ellipsis` (default) or `Clip`, used with `textWrap="Normal"`
 - `AnyWhere` - Break anywhere in word
 
 ### Show Percentages

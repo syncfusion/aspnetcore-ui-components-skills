@@ -142,6 +142,14 @@ Use this skill when you need to:
 - Axis title and styling
 - Range and interval customization
 
+### Axis Break
+📄 **Read:** [references/axis-break.md](references/axis-break.md)
+- Hide an unused or large empty axis range with `e-primaryyaxis-axisbreaks`
+- `enable`, `start`, `end`, and `gap`
+- `lineType`, `amplitude`, and `frequency` for break lines
+- `fill`, `opacity`, and `border` for gap appearance
+- Repeating breaks with `isRepeat`, `repeatEvery`, and `repeatUntil`
+
 📄 **Read:** [references/axis-labels.md](references/axis-labels.md)
 - Smart label management (trim, wrap, rotate, hide)
 - Multilevel labels for grouping
@@ -155,8 +163,15 @@ Use this skill when you need to:
 - Adding multiple series
 - Series types and properties
 - Combination charts (mixing chart types)
-- Empty points handling
+- Empty points handling (summary)
 - Series customization
+
+### Empty Points
+📄 **Read:** [references/empty-points.md](references/empty-points.md)
+- `mode` values: Gap, Zero, Average, Drop
+- `Drop` category removal on Category axes (multi-series rule, column centring)
+- `xValueMode`/`xValueText` for null x values (EJ2 36.1.1, verify against your package)
+- Expected output and common mistakes
 - Performance optimization
 
 ### Visual Elements

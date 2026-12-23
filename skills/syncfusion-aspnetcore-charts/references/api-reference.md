@@ -410,7 +410,7 @@ Each series in the `series` collection has its own configuration:
 ### Data Point Customization
 - **`marker`**: [Data point markers (visible, height, width, shape, fill, border)](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.ChartSeriesMarker.html)
 - **`dataLabel`**: [Data labels (visible, position, format, template)](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.ChartSeriesDataLabel.html)
-- **`emptyPointSettings`**: [Configuration for empty/null data points](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.ChartEmptyPointSettings.html)
+- **`emptyPointSettings`**: [Configuration for empty/null data points](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.ChartEmptyPointSettings.html) (Mode, Fill, Border; `xValueMode`/`xValueText` are EJ2 36.1.1 and may not be in your package). See [empty-points.md](empty-points.md).
 
 ### Interactivity
 - **`cornerRadius`**: [Corner radius for column/bar charts](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Charts.ChartSeries.html#anchorcornerradius)
