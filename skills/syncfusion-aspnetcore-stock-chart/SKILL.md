@@ -1,6 +1,6 @@
 ---
 name: syncfusion-aspnetcore-stock-chart
-description: Create and configure Syncfusion Stock Chart controls in ASP.NET Core applications. Use this skill when building financial data visualizations with stock charts, candlestick series, technical indicators, or trading dashboards. Covers setup, series types, data binding, legends, indicators, and user interactions.
+description: Create and configure Syncfusion Stock Chart controls in ASP.NET Core applications. Use this skill when building financial data visualizations with stock charts, candlestick series, technical indicators, or trading dashboards. Covers setup, series types, data binding, legends, indicators, and user interactions. Also use for live streaming or real-time stock updates with `setData` and `addPoint`.
 metadata:
   author: "Syncfusion Inc"
   version: "36.1.28"
@@ -106,6 +106,17 @@ The Stock Chart component provides:
 - Axis customization
 - Gradient fills for visual enhancement
 - Export and print options
+
+### Live Stock Chart with `setData` and `addPoint`
+📄 **Read:** [references/addpoint-and-setdata.md](references/addpoint-and-setdata.md)
+- Resolving the series with `getCandleSeries()` (StockChart vs inner Chart fallback)
+- Building the updated candle for `setData` (preserve `open`, only `high`/`low` grow/shrink)
+- Building the new candle for `addPoint` (`open = previous.close`)
+- Tick loop with `setInterval` and the `UPDATES_PER_CANDLE` rollover counter
+- Pairing the series API with the bound `dataSource`
+- Tag-Helper wiring for the live chart
+- WebSocket / polling variants of the same pattern
+- Common mistakes (calling before `loaded`, mutating only the array, forgetting teardown)
 
 ## Quick Start
 

@@ -1,22 +1,48 @@
 # WebGL Boost Reference (ASP.NET Core Chart)
 
-This reference covers the boost settings, thresholds, events, and limits. The main guide is in [SKILL.md](../SKILL.md).
+This reference covers the boost settings, thresholds, events, and limits.
+
+> WebGL Boost requires version 36.1.28 or later of the Syncfusion ASP.NET Core packages and client scripts.
 
 ## Table of Contents
 
-- [Framework Status](#framework-status)
+- [Quick Start](#quick-start)
 - [How Boost Decides](#how-boost-decides)
 - [Chart Settings](#chart-settings)
 - [Series Setting](#series-setting)
 - [Events](#events)
 - [Boostable Series Types](#boostable-series-types)
 - [Features That Stay on SVG](#features-that-stay-on-svg)
+- [Interaction and Export](#interaction-and-export)
 - [Level of Detail](#level-of-detail)
-- [Unverified Names](#unverified-names)
 
-## Framework Status
+## Quick Start
 
-The boost members are defined in the chart source. They are not in `api.json` in this repo, and no ASP.NET Core skill here documents them. Treat the ASP.NET Core Tag Helper and C# builder support as unconfirmed until you check the installed package. The client-side JavaScript API is the reference for the names below.
+Set `enable` on `<e-chart-boostsettings>`. It defaults to `false`, so the chart stays on SVG without it.
+
+```cshtml
+<script>
+    ej.charts.Chart.Inject(ej.charts.Boost);
+
+    function onBoostFallback(args) {
+        console.warn(args.reason, args.message);
+    }
+</script>
+
+<ejs-chart id="bigChart" width="100%" height="480px" boostFallback="onBoostFallback">
+    <e-chart-boostsettings enable="true"></e-chart-boostsettings>
+    <e-chart-primaryxaxis valueType="@Syncfusion.EJ2.Charts.ValueType.Double">
+    </e-chart-primaryxaxis>
+    <e-series-collection>
+        <e-series dataSource="@ViewBag.Points"
+                  type="@Syncfusion.EJ2.Charts.ChartSeriesType.Line"
+                  xName="x"
+                  yName="y"
+                  boostThreshold="5000">
+        </e-series>
+    </e-series-collection>
+</ejs-chart>
+```
 
 ## How Boost Decides
 
@@ -29,6 +55,8 @@ The boost members are defined in the chart source. They are not in `api.json` in
 
 ## Chart Settings
 
+Set these on `<e-chart-boostsettings>` inside `<ejs-chart>`.
+
 | Property | Type | Default | Notes |
 |----------|------|---------|-------|
 | `enable` | boolean | `false` | Must be `true` to use WebGL |
@@ -39,11 +67,15 @@ The boost members are defined in the chart source. They are not in `api.json` in
 
 ## Series Setting
 
+Set this on `<e-series>`.
+
 | Property | Type | Default | Notes |
 |----------|------|---------|-------|
 | `boostThreshold` | number | `5000` | Point count that boosts the series. `0` keeps this series on SVG |
 
 ## Events
+
+Set both events on `<ejs-chart>` to the name of a JavaScript function.
 
 ### boostStateChanged
 
@@ -57,12 +89,14 @@ Fires when a series moves between boosted and SVG rendering.
 
 ### boostFallback
 
-Fires when the chart cannot use WebGL and falls back to SVG.
+Fires when the chart falls back to SVG, or when it draws fewer points to stay within the GPU memory budget.
 
 | Argument | Meaning |
 |----------|---------|
 | `reason` | One of `NoWebGL`, `ContextLost`, `GPUMemory` |
 | `message` | Text that describes the failure |
+
+The chart stays usable in every case. After `NoWebGL` or `ContextLost` it draws with SVG. After `GPUMemory` it stays on WebGL with fewer points.
 
 ## Boostable Series Types
 
@@ -91,6 +125,10 @@ Fires when the chart cannot use WebGL and falls back to SVG.
 - Y-axes that are not Double
 - Some drag and error-bar cases
 
+## Interaction and Export
+
+Hover, tooltip, crosshair, selection, highlight, legend selection, and point drag work on boosted series. Export and print include the WebGL snapshot.
+
 ## Level of Detail
 
 Level of detail applies only to Line series that meet all of these:
@@ -98,10 +136,3 @@ Level of detail applies only to Line series that meet all of these:
 - Sorted by x
 - No gaps in the data
 - At least 20000 rows
-
-## Unverified Names
-
-- The ASP.NET Core Tag Helper attributes for `boostSettings`, `boostThreshold`, and the boost events. Not in this repo. Confirm them in the installed package.
-- The C# builder properties for the same members. Not verified.
-- The ASP.NET Core module registration for Boost. The JavaScript form is `Chart.Inject(Boost)`. The C# equivalent is not verified here.
-- The `Boost` export and the `boost` index file in `src/chart/index.ts`. The source exports Boost through the chart package, but the path was not checked against the published bundle.

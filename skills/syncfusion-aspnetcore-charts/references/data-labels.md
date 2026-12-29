@@ -480,12 +480,12 @@ The following options are available:
 - `RelocateVertically`: Relocates overlapping data labels vertically.
 - `RelocateHorizontally`: Relocates overlapping data labels horizontally.
 
-The `RelocateVertically` and `RelocateHorizontally` options enable the Smart Data Label feature and are supported only for the following series types:
+The `RelocateVertically` and `RelocateHorizontally` options and the chart-level `enableSmartLabels` property both relocate overlapping data labels. The series type decides which one to use:
 
-- `StackingColumn`
-- `StackingColumn100`
-- `StackingBar`
-- `StackingBar100`
+- **`StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100`:** Set `labelIntersectAction` to `RelocateVertically` or `RelocateHorizontally`. `enableSmartLabels` is not required.
+- **Other cartesian series:** Set `enableSmartLabels` to `true` on the chart. The chart then searches for a free position around each point, whatever the `labelIntersectAction` value. Without it, the relocate options do not move these labels.
+
+See [Smart Labels](smart-labels.md) for the placement rules and limits.
 
 These options improve readability by relocating overlapping data labels and connecting them to their corresponding data points using connector lines.
 
@@ -528,7 +528,7 @@ The following example demonstrates how to relocate overlapping data labels verti
                     color = "#808080",
                     width = 1
                 },
-                offset = 10
+                offset = 0.5
             }
         }
     };
@@ -607,7 +607,7 @@ To relocate overlapping data labels horizontally, set `labelIntersectAction` to 
 }
 ```
 
-> **Note:** Smart data labels are supported only for the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
+> **Note:** The `labelIntersectAction` relocate options move labels only in the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. For other cartesian series, use `enableSmartLabels`. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
 
 ### Stack Labels and Zero-Value Stacks
 
